@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeo-Tutorial 3 — Dominando os Dados, Fontes e Conceitos</title>
+<style>
+  :root {
+    --bg: #0c1519;
+    --panel: #122026;
+    --panel-2: #182a32;
+    --border: #25404b;
+    --ink: #ecf5f3;
+    --muted: #98b5b0;
+    --teal: #2ea38c;
+    --teal-dark: #1b695a;
+    --teal-soft: rgba(46, 163, 140, 0.14);
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --good: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+  .topbar {
+    background: #091013;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .topbar-title { display: flex; align-items: center; gap: 10px; }
+  .vid-badge {
+    background: var(--teal); color: #05201a; font-weight: 800; font-size: 0.74rem;
+    padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .topbar h1 { font-size: 1.05rem; font-weight: 700; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel);
+    transition: all 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-color: var(--teal); background: var(--teal-dark); }
+
+  .container { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+
+  /* Cinema Video Stage */
+  .player-shell {
+    background: #060b0d;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 20% 20%, #153139 0%, #0a161b 65%, #071014 100%);
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    padding: 36px 52px 92px;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.99);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+  .scene-kicker {
+    font-size: 0.82rem; font-weight: 800; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scene h2 {
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    font-weight: 800; line-height: 1.15; color: #fff;
+    margin-bottom: 16px; letter-spacing: -0.015em;
+  }
+  .scene-lead { font-size: clamp(0.95rem, 1.3vw, 1.12rem); color: #cde2de; max-width: 880px; margin-bottom: 18px; }
+
+  .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 840px) {
+    .scene { padding: 20px 22px 86px; }
+    .cards-2, .cards-3, .cards-4 { grid-template-columns: 1fr; }
+    .stage-wrap { aspect-ratio: auto; min-height: 460px; }
+  }
+
+  .v-card {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(152, 181, 176, 0.22);
+    border-radius: 12px;
+    padding: 15px 17px;
+    backdrop-filter: blur(4px);
+    animation: popIn 0.5s ease both;
+  }
+  .v-card.accent { border-left: 4px solid var(--teal); background: rgba(46, 163, 140, 0.11); }
+  .v-card.warn   { border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.10); }
+  .v-card.good   { border-left: 4px solid var(--good); background: rgba(74, 222, 128, 0.10); }
+  .v-card.alert  { border-left: 4px solid var(--red); background: rgba(239, 68, 68, 0.10); }
+  .v-card h3 { font-size: 0.94rem; color: #fff; margin-bottom: 5px; font-weight: 700; }
+  .v-card p, .v-card li { font-size: 0.84rem; color: #cfe2de; line-height: 1.45; }
+  .v-card ul { padding-left: 16px; margin-top: 4px; }
+  .v-card li { margin-bottom: 3px; }
+  .big-num { font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; color: #fff; margin: 3px 0; }
+  .analogy {
+    margin-top: 12px; background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #e0f2fe;
+  }
+  .analogy strong { color: #7dd3fc; }
+  .say-box {
+    margin-top: 12px; background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #dcfce7;
+  }
+  .say-box strong { color: #86efac; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Synchronized Subtitles Overlay */
+  .subtitle-bar {
+    position: absolute; left: 28px; right: 28px; bottom: 16px;
+    background: rgba(4, 10, 13, 0.88);
+    border: 1px solid rgba(46, 163, 140, 0.45);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+    color: #f8fafc;
+    text-align: center;
+    line-height: 1.4;
+    z-index: 10;
+    transition: opacity 0.2s;
+  }
+  .subtitle-bar.hidden { opacity: 0; pointer-events: none; }
+
+  /* Speaking wave badge */
+  .voice-wave {
+    position: absolute; top: 18px; right: 22px; z-index: 12;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(6, 14, 18, 0.82); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; color: var(--muted);
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars span { width: 3px; height: 4px; background: var(--teal); border-radius: 2px; transition: height 0.15s; }
+  .voice-wave.speaking .bars span { animation: eq 0.6s infinite ease-in-out alternate; }
+  .voice-wave.speaking .bars span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking .bars span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking .bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes eq { from { height: 3px; } to { height: 12px; } }
+
+  /* Big Start Overlay */
+  .start-overlay {
+    position: absolute; inset: 0; z-index: 20;
+    background: rgba(5, 11, 14, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .start-overlay.hidden { opacity: 0; pointer-events: none; }
+  .play-circle {
+    width: 82px; height: 82px; border-radius: 50%;
+    background: var(--teal); color: #05201a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; box-shadow: 0 0 0 12px rgba(46, 163, 140, 0.22);
+    margin-bottom: 16px; transition: transform 0.15s;
+  }
+  .start-overlay:hover .play-circle { transform: scale(1.07); }
+  .start-overlay h3 { font-size: 1.35rem; color: #fff; margin-bottom: 6px; }
+  .start-overlay p { font-size: 0.9rem; color: var(--muted); max-width: 520px; }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: #0d181d;
+    padding: 12px 18px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .timeline {
+    display: flex; gap: 4px; margin-bottom: 10px;
+  }
+  .seg {
+    flex: 1; height: 7px; background: #213740; border-radius: 99px;
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  .seg .fill {
+    height: 100%; width: 0%; background: var(--teal); transition: width 0.2s linear;
+  }
+  .seg.done .fill { width: 100%; }
+  .ctrl-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button.cbtn {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  button.cbtn:hover { background: var(--teal-dark); border-color: var(--teal); }
+  button.cbtn.primary { background: var(--teal); color: #041d17; border-color: var(--teal); font-weight: 700; }
+  select.csel {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 5px 8px; border-radius: 7px; font-size: 0.78rem; max-width: 210px;
+  }
+  .time-lbl { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+
+  /* Chapters + Study Sheet below player */
+  .below-grid { display: grid; grid-template-columns: 310px 1fr; gap: 18px; margin-top: 20px; }
+  @media (max-width: 900px) { .below-grid { grid-template-columns: 1fr; } }
+  .box-dark {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .box-dark h3 { font-size: 0.96rem; color: #fff; margin-bottom: 10px; }
+  .chap-btn {
+    width: 100%; text-align: left; background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-radius: 8px; padding: 8px 10px;
+    font-size: 0.82rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .chap-btn:hover { background: var(--panel-2); color: #fff; }
+  .chap-btn.active { background: var(--teal-soft); border-color: var(--teal); color: #fff; font-weight: 700; }
+
+  .qa-item {
+    border-bottom: 1px solid var(--border); padding: 10px 0;
+  }
+  .qa-item:last-child { border-bottom: none; }
+  .qa-q { font-size: 0.88rem; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+  .qa-a { font-size: 0.84rem; color: #d5e6e2; }
+
+  code { background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">
+    <span class="vid-badge">Vídeo-Tutorial 3 de 3</span>
+    <h1>Entendendo os Dados (CSVs), Fontes Oficiais e Conceitos Básicos</h1>
+  </div>
+  <nav class="nav-links">
+    <a href="central_videos_tutoriais_ocp.html">Central de Vídeos</a>
+    <a href="video_01_tutorial_apresentacao.html" class="">Vídeo 1 · Apresentação</a>
+    <a href="video_02_tutorial_programa.html" class="">Vídeo 2 · Programa</a>
+    <a href="video_03_tutorial_dados.html" class="active">Vídeo 3 · Dados</a>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="player-shell">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="voice-wave" id="voiceWave">
+        <div class="bars"><span></span><span></span><span></span><span></span></div>
+        <span id="voiceStatus">Pronto para narrar</span>
+      </div>
+
+      <div class="scene"><div class="scene-kicker">Cena 1 · Mapa das 6 Planilhas CSV</div>
+<h2>4 arquivos mostram o diagnóstico real; 2 arquivos trazem a solução calculada</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>Diagnóstico (Dados Oficiais Brutos Cruzados)</h3>
+    <ul>
+      <li><code>01_orcamento_siop</code> — Quanto o governo gastou por ano (2015–2026).</li>
+      <li><code>02_resumo_por_uf</code> — Totais agrupados por estado + coordenadas médias.</li>
+      <li><code>03_municipios_georref</code> — Todos os <strong>968 municípios</strong> (ANA + SISAGUA + IBGE).</li>
+      <li><code>04_microdados_sisagua</code> — <strong>1.612 caminhões-pipa</strong> individuais (2023–2026).</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Intervenção (Nossa Modelagem Econômica)</h3>
+    <ul>
+      <li><code>05_plano_intervencao_municipios</code> — Os <strong>828 municípios OCP</strong> ranqueados (#1 a #828) com obras, CAPEX, OPEX, Payback e Economia em 10 anos.</li>
+      <li><code>06_resumo_cenarios</code> — Resumo executivo dos 4 níveis (P1, P2, P3, P4 e Total).</li>
+    </ul>
+  </div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 2 · Entendendo o Orçamento (Arquivo 01 — SIOP)</div>
+<h2>SIOP, Ação 22BO, PO 0001 e os 3 estágios do dinheiro público</h2>
+<div class="cards-3">
+  <div class="v-card accent"><h3>Dotação Atualizada</h3><p>É o <strong>limite de crédito</strong> autorizado para o ano (Lei Orçamentária + créditos extras).</p></div>
+  <div class="v-card warn"><h3>Empenhado</h3><p>É o dinheiro <strong>reservado e contratado</strong> com o Exército e os pipeiros (<strong>R$ 5,97 bi</strong> em 10 anos).</p></div>
+  <div class="v-card good"><h3>Liquidado e Pago</h3><p>É o serviço <strong>entregue e quitado</strong> na conta (<strong>R$ 4,85 bi</strong> pagos; o resto fica em restos a pagar).</p></div>
+</div>
+<div class="analogy"><strong>Por que 2015–2016 aparecem maiores na planilha?</strong> Porque o "carimbo" exclusivo da Operação Carro-Pipa (<strong>PO 0001</strong>) só foi criado em <strong>2017</strong>. Em 2015–2016 a Ação 22BO misturava carro-pipa com outras emergências de defesa civil — por isso nossa conta de 10 anos exclusivos usa <strong>2017 a 2026</strong>!</div></div>
+<div class="scene"><div class="scene-kicker">Cena 3 · Cruzamento de Bases (Arquivos 03 e 04)</div>
+<h2>828 municípios da Operação Federal vs. 968 municípios na base ampliada</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>Base ANA / SNIRH (828 municípios)</h3>
+    <p>É o mapa oficial da <strong>Operação Carro-Pipa Federal</strong> (Exército + MIDR) nos 9 estados do Semiárido: BA, CE, PE, PB, PI, RN, AL, MG e SE. Traz beneficiários, frota, batalhão responsável e polígonos geográficos.</p>
+  </div>
+  <div class="v-card warn">
+    <h3>Base SISAGUA / MS (+140 fora do Semiárido)</h3>
+    <p>Cadastros sanitários recentes (<strong>2023–2026</strong>) de 1.612 caminhões-pipa em 274 cidades (134 coincidem com a ANA e 140 são carros-pipa locais em SP, RJ, RS, SC etc.). Usamos o SISAGUA como <strong>sinal de recorrência ativa</strong>!</p>
+  </div>
+</div>
+<div class="analogy"><strong>O que significa "Georreferenciado"?</strong> Cada município tem sua <strong>Latitude e Longitude</strong> exatas (calculadas do centro do polígono oficial da ANA/IBGE). Por isso o arquivo <code>GeoJSON</code> abre direto no QGIS, Power BI ou Google Earth.</div></div>
+<div class="scene"><div class="scene-kicker">Cena 4 · Calibração Realista da Demanda</div>
+<h2>Por que construímos para ~1,59 milhão ativos e não para o pico de 3,73 milhões?</h2>
+<div class="cards-2">
+  <div class="v-card warn">
+    <h3>3,73 milhões = Pico de Seca Severa (ANA)</h3>
+    <p>Retrato do auge de uma estiagem extrema (828 cidades ao mesmo tempo). Inclui muita gente que só precisou de carro-pipa pontualmente por poucos meses.</p>
+  </div>
+  <div class="v-card good">
+    <h3>~1,59 milhão = Público Crônico Ativo (MIDR)</h3>
+    <p>Bate exatamente com o balanço recente do MIDR (<strong>~1,5 milhão/mês</strong> em 2023–2025). Construir infraestrutura definitiva para esse núcleo evita desperdício e ataca a raiz da despesa fixa!</p>
+  </div>
+</div>
+<div class="say-box"><strong>Regra da água (20 L/dia):</strong> O padrão oficial federal da OCP é de <strong>20 litros por pessoa por dia</strong> para beber e cozinhar — é daí que vem a coluna <code>Demanda_Hidrica_m3_Ano</code> nas planilhas.</div></div>
+<div class="scene"><div class="scene-kicker">Cena 5 · Finanças Sem "Economês" (Arquivo 05)</div>
+<h2>Três siglas financeiras traduzidas para o português do dia a dia</h2>
+<div class="cards-3">
+  <div class="v-card accent">
+    <h3>CAPEX (Investimento)</h3>
+    <div class="big-num">R$ 2,12 bi</div>
+    <p><strong>Gasto único para construir:</strong> Cisterna 16 mil L (~R$ 7,1 mil — MDS), Dessalinizador (R$ 253 mil — MIDR) e Poço Solar (R$ 200 mil — PAC).</p>
+  </div>
+  <div class="v-card warn">
+    <h3>OPEX (Manutenção)</h3>
+    <div class="big-num">R$ 55,6 mi/ano</div>
+    <p><strong>Custo anual para cuidar:</strong> 1,5%/ano nas cisternas + R$ 18 mil/ano por dessalinizador + R$ 12 mil/ano por poço solar.</p>
+  </div>
+  <div class="v-card good">
+    <h3>Payback (Retorno)</h3>
+    <div class="big-num">5,33 anos</div>
+    <p><strong>Quando se paga:</strong> Em pouco mais de 5 anos, o que deixou de gastar com frete paga 100% da obra — e a cisterna dura mais de 15 a 20 anos!</p>
+  </div>
+</div>
+<div class="analogy"><strong>Por que misturar obras coletivas com cisternas?</strong> Uma cisterna custa ~R$ 7.100 por família (ideal para casas isoladas). Já um dessalinizador (R$ 253 mil para 100 famílias) custa <strong>R$ 2.530 por família</strong> — quase 3 vezes mais barato onde há vilarejos!</div></div>
+<div class="scene"><div class="scene-kicker">Cena 6 · Critério Objetivo de Escolha (Sem Política, Só Dados)</div>
+<h2>Índice de Prioridade (0–100): 4 pesos claros para ordenar os 828 municípios</h2>
+<div class="cards-4">
+  <div class="v-card alert"><h3>40%</h3><p><strong>Volume de beneficiários</strong> (em escala logarítmica para equilibrar cidades médias e grandes).</p></div>
+  <div class="v-card warn"><h3>30%</h3><p><strong>% da população atendida</strong> (mede o grau de dependência extrema da cidade).</p></div>
+  <div class="v-card accent"><h3>20%</h3><p><strong>Frota de carros-pipa</strong> (reflete a complexidade logística e o custo de frete).</p></div>
+  <div class="v-card good"><h3>10%</h3><p><strong>Ativo no SISAGUA 23–26</strong> (confirma que a cidade segue precisando de pipa hoje).</p></div>
+</div>
+<div class="say-box"><strong>Resultado transparente:</strong> Top 120 = <strong>P1 Crítica</strong> · 121–320 = <strong>P2 Alta</strong> · 321–472 = <strong>P3 Média</strong> (fecha os 57% crônicos do CMAP) · 473–828 = <strong>P4 Emergencial Residual</strong> (só telemetria, sem obra pesada!).</div></div>
+<div class="scene"><div class="scene-kicker">Cena 7 · Blindagem Metodológica (Honestidade Analítica)</div>
+<h2>Dois cuidados que transformam um bom trabalho em um trabalho excelente</h2>
+<div class="cards-2">
+  <div class="v-card warn">
+    <h3>1. Rateio Proporcional (Pro-Rata)</h3>
+    <p>O SIOP registra o PO <code>0001</code> no <code>Subtítulo 0001 (Nacional)</code> e repassa via TED ao Exército. Logo, os valores municipais são <strong>estimativas proporcionais</strong> (85% alocados ao núcleo crônico P1–P3 e 15% ao P4 sazonal), somando exatamente R$ 693,2 mi/ano.</p>
+  </div>
+  <div class="v-card alert">
+    <h3>2. Filtro de Outliers no SISAGUA</h3>
+    <p>Encontramos caminhões com digitação errada (ex.: 300.000 pessoas em um único veículo no RJ). A coluna <code>Alerta_Outlier_SISAGUA</code> sinaliza qualquer registro acima de 50 mil pessoas/caminhão sem apagar o dado original!</p>
+  </div>
+</div>
+<div class="say-box"><strong>Pronto para a aula do dia 02/12!</strong> Você agora sabe explicar a história nos 5 minutos, operar o programa HTML ao vivo e responder qualquer pergunta técnica sobre os dados com total segurança.</div></div>
+
+
+      <div class="subtitle-bar" id="subtitleBar">Clique em "Assistir Vídeo-Tutorial" para iniciar a narração em português.</div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="play-circle">▶</div>
+        <h3>Vídeo 3: Os Dados e Conceitos Explicados Sem Complicação</h3>
+        <p>7 cenas narradas traduzindo cada sigla (SIOP, PO 0001, ANA, SISAGUA, CAPEX, OPEX, Payback, Outliers e Rateio) em português claro do dia a dia.</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="timeline" id="timeline"></div>
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button class="cbtn primary" id="btnPlay">▶ Reproduzir</button>
+          <button class="cbtn" id="btnPrev">⏮ Cena Anterior</button>
+          <button class="cbtn" id="btnNext">⏭ Próxima Cena</button>
+          <button class="cbtn" id="btnReplay">↺ Repetir Cena</button>
+          <span class="time-lbl" id="sceneLbl">Cena 1 / 1</span>
+        </div>
+        <div class="ctrl-right">
+          <select class="csel" id="voiceSel" title="Voz de narração (pt-BR)"></select>
+          <select class="csel" id="rateSel" title="Velocidade">
+            <option value="0.9">0.9x (Devagar)</option>
+            <option value="1.05" selected>1.0x (Normal)</option>
+            <option value="1.2">1.2x (Rápido)</option>
+            <option value="1.35">1.35x (Revisão)</option>
+          </select>
+          <button class="cbtn" id="btnCC">CC: ON</button>
+          <button class="cbtn" id="btnMute">🔊 Som: ON</button>
+          <button class="cbtn" id="btnFS">⛶ Tela Cheia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="below-grid">
+    <div class="box-dark">
+      <h3>Capítulos do Vídeo</h3>
+      <div id="chapterList"></div>
+      <div style="margin-top:12px;font-size:0.76rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+        <strong>Dica:</strong> Para a melhor qualidade de voz neural em português (<em>Francisca</em> ou <em>Antonio</em>), abra este arquivo no <strong>Microsoft Edge</strong>. Atalhos: <code>Espaço</code> (play/pausa), <code>←</code>/<code>→</code> (trocar cena).
+      </div>
+    </div>
+    <div class="box-dark">
+      <h3>Glossário Rápido de Perguntas Técnicas (Traduzido para Linguagem Simples)</h3>
+      <div class="qa-item"><div class="qa-q">Pergunta: Qual é a diferença entre Empenhado, Liquidado e Pago no arquivo 01?</div><div class="qa-a"><strong>Resposta simples:</strong> Empenhado é o valor reservado/contratado para o serviço; Liquidado é o serviço já entregue e conferido; Pago é o dinheiro efetivamente transferido. Usamos o Empenhado (R$ 5,97 bi em 10 anos) porque mostra o compromisso orçamentário anual real da operação.</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: Por que o orçamento por município é chamado de "rateio estimado"?</div><div class="qa-a"><strong>Resposta simples:</strong> Porque no SIOP o orçamento da OCP sai em localizador nacional para o MIDR e vai por TED ao Exército. Para estimar quanto custa cada município sem inventar dados, distribuímos o orçamento real de 2026 proporcionalmente ao número de beneficiários e ao perfil crônico (85% P1–P3, 15% P4).</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: Como os arquivos CSV foram ligados entre si sem errar nomes de cidades com acento?</div><div class="qa-a"><strong>Resposta simples:</strong> Usamos a chave oficial universal do Brasil: o Código IBGE de 7 dígitos (e os 6 primeiros dígitos para cruzar com o SISAGUA). Assim não há erro de acentuação ou cidades homônimas entre estados.</div></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"title":"Os 6 Arquivos CSV — O Que Tem em Cada Planilha","dur":"0:35","script":"Neste terceiro vídeo você vai dominar todos os dados e conceitos técnicos em linguagem bem simples, sem economês e sem juridiquês. Nós geramos seis planilhas em formato CSV — que abrem direto no Excel. Pense nelas como uma escada: os arquivos um a quatro são a foto oficial do passado e do presente, vindos direto do governo; e os arquivos cinco e seis são a nossa proposta de futuro, com a priorização das cidades e a conta da economia."},{"title":"Orçamento Público Sem Mistério (SIOP, Ação 22BO, PO 0001)","dur":"0:45","script":"Muita gente se confunde com siglas do orçamento federal, mas é super simples. O SIOP é o sistema oficial de orçamento da União. Dentro dele, a Ação 22BO é a conta de Proteção e Defesa Civil. E dentro dela existe o PO zero zero zero um — que significa Plano Orçamentário exclusivo da Operação Carro-Pipa executada pelo Exército. Pense em três etapas do dinheiro: Dotação é o limite aprovado no cartão; Empenhado é a compra já fechada e reservada; e Pago é a fatura quitada. Como noventa e sete por cento da dotação é empenhada todo ano, isso prova que o carro-pipa virou despesa fixa."},{"title":"Por Que 828 Municípios (ANA) vs. 968 Municípios (com SISAGUA)?","dur":"0:45","script":"Se alguém notar que uma planilha tem novecentos e sessenta e oito cidades e outra tem oitocentas e vinte e oito, você vai saber explicar com total clareza! A base oficial da Agência Nacional de Águas, a ANA, traz o mapa completo de oitocentos e vinte e oito municípios da Operação Carro-Pipa Federal do Exército — em nove estados do Semiárido. Já a base SISAGUA, do Ministério da Saúde, traz cadastros recentes de 2023 a 2026 feitos pelas prefeituras — incluindo carros-pipa municipais em estados fora do Semiárido, como São Paulo, Rio de Janeiro e Rio Grande do Sul. Somando as duas sem repetir cidades, chegamos a novecentos e sessenta e oito. Mas nosso plano de obras foca nos oitocentos e vinte e oito da Operação Federal!"},{"title":"Pico Histórico (3,73 milhões) vs. Público Ativo (1,59 milhão)","dur":"0:40","script":"Outro conceito super inteligente de explicar é a diferença entre o pico histórico e o público ativo contínuo. Na grande seca capturada pela base da ANA, três vírgula setenta e três milhões de pessoas chegaram a ser atendidas ao mesmo tempo. Mas nos últimos anos, de 2022 a 2026, o Ministério da Integração informa atender de forma contínua cerca de um milhão e meio de pessoas por mês. Se dimensionássemos obras permanentes para o pico máximo, gastaríamos dinheiro demais. Por isso calibramos o plano para o núcleo contínuo de cerca de um vírgula cinquenta e nove milhão de habitantes — exatamente em linha com os dados atuais do ministério!"},{"title":"CAPEX, OPEX e Payback Explicados em 30 Segundos","dur":"0:40","script":"Agora os três termos financeiros que aparecem no arquivo cinco e no simulador — todos fáceis de explicar com exemplos do dia a dia. CAPEX é o dinheiro que você gasta uma única vez para construir a obra: comprar e instalar a cisterna de sete mil e cem reais, o dessalinizador de duzentos e cinquenta e três mil ou o poço solar de duzentos mil. OPEX é a manutenção pequena de todo ano — como limpar filtro e fazer reparos comunitários. E Payback é o tempo até a economia de caminhões-pipa devolver todo o dinheiro investido na obra: no nosso plano, cinco vírgula três anos!"},{"title":"Como Funciona o Índice de Prioridade (0–100) e os 4 Níveis","dur":"0:40","script":"Se perguntarem como escolhemos quais cidades entram primeiro, explique o Índice de Prioridade de zero a cem. Ele não é subjetivo: soma quatro critérios objetivos. Quarenta por cento de peso para o total de beneficiários; trinta por cento para o percentual da população dependente; vinte por cento para o número de carros-pipa; e dez por cento de bônus se a cidade apareceu ativa recentemente no SISAGUA entre 2023 e 2026. Os quatrocentos e setenta e dois primeiros municípios — exatamente os cinquenta e sete por cento crônicos apontados pelo CMAP — formam P1, P2 e P3 e recebem obras. Os outros trezentos e cinquenta e seis ficam em P4 só com rastreamento por satélite."},{"title":"Os 2 Cuidados de Auditoria Que Blindam Seu Trabalho","dur":"0:40","script":"Por fim, domine os dois cuidados metodológicos que tornam seu trabalho à prova de críticas. Primeiro: o Rateio Pro-Rata. No SIOP, o dinheiro sai em bloco nacional para o Exército, sem detalhar cidade por cidade. Por isso, o custo por município nas nossas planilhas é uma estimativa proporcional que soma exatamente os seiscentos e noventa e três milhões de 2026 — e isso está escrito claramente nos arquivos. Segundo: os Outliers do SISAGUA. Encontramos registros com erro humano de preenchimento, como um caminhão declarando atender trezentas mil pessoas. Mantivemos o dado bruto para auditoria, mas criamos uma coluna de alerta e limitamos o valor para nunca contaminar as contas. Parabéns — agora você domina de ponta a ponta a apresentação, o programa e os dados!"}];
+const sceneEls = Array.from(document.querySelectorAll('.scene'));
+const timeline = document.getElementById('timeline');
+const chapterList = document.getElementById('chapterList');
+const subtitleBar = document.getElementById('subtitleBar');
+const startOverlay = document.getElementById('startOverlay');
+const voiceWave = document.getElementById('voiceWave');
+const voiceStatus = document.getElementById('voiceStatus');
+const btnPlay = document.getElementById('btnPlay');
+const sceneLbl = document.getElementById('sceneLbl');
+const voiceSel = document.getElementById('voiceSel');
+const rateSel = document.getElementById('rateSel');
+
+let idx = 0, playing = false, muted = false, ccOn = true;
+let fallbackTimer = null, progressTimer = null, sceneStartTs = 0, sceneEstMs = 15000;
+let availableVoices = [];
+
+// Build timeline segments & chapters
+SCENES.forEach((s, i) => {
+  const seg = document.createElement('div');
+  seg.className = 'seg';
+  seg.innerHTML = '<div class="fill"></div>';
+  seg.title = `${i+1}. ${s.title}`;
+  seg.addEventListener('click', () => jumpTo(i, true));
+  timeline.appendChild(seg);
+
+  const cb = document.createElement('button');
+  cb.className = 'chap-btn';
+  cb.innerHTML = `<span>${i+1}. ${s.title}</span><span style="font-size:0.72rem;opacity:0.75">${s.dur}</span>`;
+  cb.addEventListener('click', () => jumpTo(i, true));
+  chapterList.appendChild(cb);
+});
+const segEls = Array.from(document.querySelectorAll('.seg'));
+const chapEls = Array.from(document.querySelectorAll('.chap-btn'));
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) {
+    voiceSel.innerHTML = '<option value="">Sem voz (modo legendas)</option>';
+    return;
+  }
+  const all = window.speechSynthesis.getVoices();
+  const pt = all.filter(v => (v.lang || '').toLowerCase().startsWith('pt'));
+  availableVoices = pt.length ? pt : all;
+  voiceSel.innerHTML = '';
+  if (!availableVoices.length) {
+    voiceSel.innerHTML = '<option value="">Voz padrão do navegador</option>';
+    return;
+  }
+  // Prioritize Brazilian neural voices
+  availableVoices.sort((a, b) => {
+    const score = v => {
+      const n = (v.name || '').toLowerCase();
+      const l = (v.lang || '').toLowerCase();
+      let s = l === 'pt-br' ? 10 : 0;
+      if (n.includes('francisca') || n.includes('antonio') || n.includes('natural') || n.includes('neural')) s += 20;
+      if (n.includes('google') || n.includes('maria') || n.includes('daniel')) s += 5;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+  availableVoices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${v.name} (${v.lang})`;
+    voiceSel.appendChild(o);
+  });
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function stopAudioAndTimers() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  voiceWave.classList.remove('speaking');
+}
+
+function updateUI() {
+  sceneEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  chapEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  segEls.forEach((el, i) => {
+    el.classList.toggle('done', i < idx);
+    if (i > idx) el.querySelector('.fill').style.width = '0%';
+    if (i < idx) el.querySelector('.fill').style.width = '100%';
+  });
+  sceneLbl.textContent = `Cena ${idx + 1} / ${SCENES.length}`;
+  subtitleBar.textContent = SCENES[idx].script;
+  btnPlay.textContent = playing ? '⏸ Pausar' : '▶ Reproduzir';
+}
+
+function startProgressTicker(estMs) {
+  sceneStartTs = Date.now();
+  sceneEstMs = estMs;
+  const fill = segEls[idx].querySelector('.fill');
+  fill.style.width = '0%';
+  progressTimer = setInterval(() => {
+    const pct = Math.min(98, ((Date.now() - sceneStartTs) / sceneEstMs) * 100);
+    fill.style.width = pct.toFixed(1) + '%';
+  }, 150);
+}
+
+function speakCurrentScene() {
+  stopAudioAndTimers();
+  updateUI();
+  if (!playing) { voiceStatus.textContent = 'Pausado'; return; }
+
+  const text = SCENES[idx].script;
+  const rate = parseFloat(rateSel.value) || 1.05;
+  const words = text.split(/\s+/).length;
+  const estMs = Math.max(5000, Math.round((words / (2.5 * rate)) * 1000));
+  startProgressTicker(estMs);
+
+  const advance = () => {
+    if (!playing) return;
+    segEls[idx].querySelector('.fill').style.width = '100%';
+    if (idx < SCENES.length - 1) {
+      idx++;
+      speakCurrentScene();
+    } else {
+      playing = false;
+      stopAudioAndTimers();
+      voiceStatus.textContent = 'Tutorial concluído ✓';
+      btnPlay.textContent = '↺ Assistir de novo';
+    }
+  };
+
+  if (muted || !('speechSynthesis' in window)) {
+    voiceStatus.textContent = muted ? 'Sem som (legendas)' : 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+    return;
+  }
+
+  try {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'pt-BR';
+    utt.rate = rate;
+    const vi = parseInt(voiceSel.value, 10);
+    if (!isNaN(vi) && availableVoices[vi]) utt.voice = availableVoices[vi];
+    utt.onstart = () => {
+      voiceWave.classList.add('speaking');
+      voiceStatus.textContent = 'Narrando (pt-BR)...';
+    };
+    utt.onend = () => {
+      voiceWave.classList.remove('speaking');
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      setTimeout(advance, 550);
+    };
+    utt.onerror = () => {
+      voiceWave.classList.remove('speaking');
+      voiceStatus.textContent = 'Modo legendas';
+    };
+    window.speechSynthesis.speak(utt);
+    // Safety fallback timer in case browser blocks speech without firing onend
+    fallbackTimer = setTimeout(() => {
+      if (playing && !window.speechSynthesis.speaking) advance();
+    }, estMs + 5000);
+  } catch (e) {
+    voiceStatus.textContent = 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+  }
+}
+
+function jumpTo(newIdx, autoPlay) {
+  startOverlay.classList.add('hidden');
+  idx = Math.max(0, Math.min(SCENES.length - 1, newIdx));
+  if (autoPlay !== undefined) playing = autoPlay;
+  speakCurrentScene();
+}
+
+startOverlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  playing = true;
+  speakCurrentScene();
+});
+
+btnPlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  if (!playing && idx === SCENES.length - 1 && segEls[idx].querySelector('.fill').style.width === '100%') {
+    idx = 0;
+  }
+  playing = !playing;
+  speakCurrentScene();
+});
+document.getElementById('btnPrev').addEventListener('click', () => jumpTo(idx - 1, playing));
+document.getElementById('btnNext').addEventListener('click', () => jumpTo(idx + 1, playing));
+document.getElementById('btnReplay').addEventListener('click', () => jumpTo(idx, true));
+document.getElementById('btnCC').addEventListener('click', e => {
+  ccOn = !ccOn;
+  subtitleBar.classList.toggle('hidden', !ccOn);
+  e.target.textContent = ccOn ? 'CC: ON' : 'CC: OFF';
+});
+document.getElementById('btnMute').addEventListener('click', e => {
+  muted = !muted;
+  e.target.textContent = muted ? '🔇 Som: OFF' : '🔊 Som: ON';
+  if (playing) speakCurrentScene();
+});
+document.getElementById('btnFS').addEventListener('click', () => {
+  const el = document.getElementById('stageWrap');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+rateSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+voiceSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); btnPlay.click(); }
+  else if (e.key === 'ArrowRight') jumpTo(idx + 1, playing);
+  else if (e.key === 'ArrowLeft') jumpTo(idx - 1, playing);
+});
+
+updateUI();
+</script>
+</body>
+</html>
