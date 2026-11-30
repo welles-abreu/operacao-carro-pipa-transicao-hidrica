@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infográfico do Processo — Coleta, Auditoria, Programa, Apresentação e IA (Operação Carro-Pipa)</title>
+<style>
+  :root {
+    --bg: #f3f7f6;
+    --card: #ffffff;
+    --soft: #eaf3f0;
+    --ink: #15242c;
+    --muted: #50646e;
+    --teal: #1f5c52;
+    --teal-d: #123b34;
+    --teal-l: #2ea38c;
+    --border: #cde0da;
+    --blue: #0284c7;
+    --blue-bg: #e0f2fe;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --good: #15803d;
+    --good-bg: #dcfce7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+    padding: 26px 18px 54px;
+  }
+  .canvas {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(15, 38, 44, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(125deg, var(--teal-d) 0%, var(--teal) 60%, #2b7a6c 100%);
+    color: #fff;
+    padding: 32px 40px 28px;
+    position: relative;
+  }
+  .hero-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+  }
+  .pill-top {
+    display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero h1 { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-top: 10px; letter-spacing: -0.02em; }
+  .hero p { font-size: 0.98rem; color: #d3ebe5; margin-top: 8px; max-width: 780px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .btn-top {
+    background: rgba(255,255,255,0.14); color: #fff; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.32); padding: 7px 13px; border-radius: 8px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.25); }
+
+  .content { padding: 30px 38px 36px; }
+
+  /* Stage Block */
+  .stage {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    background: #fcfefe;
+    padding: 20px 24px;
+    position: relative;
+  }
+  .stage.s-teal { border-left: 6px solid var(--teal); }
+  .stage.s-blue { border-left: 6px solid var(--blue); }
+  .stage.s-amber { border-left: 6px solid var(--amber); }
+  .stage.s-good { border-left: 6px solid var(--good); }
+  .stage-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .stage-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+  }
+  .s-blue .step-num { background: var(--blue); }
+  .s-amber .step-num { background: var(--amber); }
+  .s-good .step-num { background: var(--good); }
+  .stage h2 { font-size: 1.15rem; color: var(--ink); font-weight: 800; }
+  .stage-sub { font-size: 0.82rem; color: var(--muted); }
+  .stage-tag {
+    font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--teal-d); border: 1px solid var(--border);
+  }
+
+  /* Grids */
+  .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) {
+    .content { padding: 20px 18px; }
+    .hero { padding: 24px 20px; }
+    .grid-6, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .h-flow { flex-direction: column; }
+    .h-arrow { transform: rotate(90deg); }
+  }
+
+  .mini {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+  }
+  .mini.tinted { background: var(--soft); }
+  .mini.good { background: #f3fcf6; border-color: #b7ebca; }
+  .mini.warn { background: #fffbeb; border-color: #fde68a; }
+  .mini.blue { background: #f0f9ff; border-color: #bae6fd; }
+  .mini h3 { font-size: 0.86rem; color: var(--teal-d); margin-bottom: 3px; font-weight: 700; }
+  .mini p { font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
+  .mini strong { color: var(--ink); }
+
+  /* Vertical Arrow Connector */
+  .v-arrow {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 8px 0;
+  }
+  .v-arrow-label {
+    font-size: 0.78rem; font-weight: 700; color: var(--teal-d);
+    background: var(--soft); border: 1px solid var(--border);
+    padding: 3px 12px; border-radius: 999px;
+  }
+
+  /* Horizontal Arrow Flow (Stage 4 Deliverables) */
+  .h-flow {
+    display: flex; align-items: stretch; gap: 8px;
+  }
+  .h-node {
+    flex: 1; background: #fff; border: 1.5px solid var(--border); border-top: 4px solid var(--teal);
+    border-radius: 11px; padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .h-node h3 { font-size: 0.87rem; color: var(--teal-d); margin-bottom: 4px; }
+  .h-node p { font-size: 0.78rem; color: var(--muted); }
+  .h-node a { font-size: 0.75rem; font-weight: 700; color: var(--blue); text-decoration: none; margin-top: 8px; display: inline-block; }
+  .h-node a:hover { text-decoration: underline; }
+  .h-arrow {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--teal);
+  }
+
+  /* Security Shield Section */
+  .sec-box {
+    margin-top: 22px;
+    background: linear-gradient(180deg, #f3faf7 0%, #eaf4f0 100%);
+    border: 2px solid #96c7ba;
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .sec-box h2 { font-size: 1.12rem; color: var(--teal-d); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .sec-box .sec-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+
+  /* Final AI & Agents Summary Table Box */
+  .ai-summary {
+    margin-top: 22px;
+    background: #102027;
+    color: #ecf5f3;
+    border-radius: 14px;
+    padding: 22px 26px;
+    border: 2px solid #2ea38c;
+  }
+  .ai-summary h2 {
+    font-size: 1.16rem; color: #fff; margin-bottom: 4px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .ai-badge {
+    background: #2ea38c; color: #05201a; font-size: 0.74rem; font-weight: 800;
+    padding: 4px 11px; border-radius: 999px; text-transform: uppercase;
+  }
+  .ai-summary .ai-sub { font-size: 0.83rem; color: #9ec0b9; margin-bottom: 14px; }
+  table.ai-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table.ai-tbl th, table.ai-tbl td {
+    padding: 9px 12px; border-bottom: 1px solid rgba(158, 192, 185, 0.22); text-align: left; vertical-align: top;
+  }
+  table.ai-tbl th { width: 250px; color: #7dd3fc; font-weight: 700; }
+  table.ai-tbl td { color: #e2f1ee; }
+  table.ai-tbl tr:last-child th, table.ai-tbl tr:last-child td { border-bottom: none; }
+
+  .footer-bar {
+    background: #f6faf9; border-top: 1px solid var(--border);
+    padding: 14px 38px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted);
+  }
+  .footer-bar a { color: var(--teal-d); font-weight: 700; text-decoration: none; }
+  .footer-bar a:hover { text-decoration: underline; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .canvas { box-shadow: none; border: none; }
+    .hero-actions { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="pill-top">Infográfico do Processo · Transparência &amp; Metodologia</span>
+        <h1>Como Foi Feito o Projeto da Operação Carro-Pipa</h1>
+        <p>Do levantamento de dados públicos oficiais até o programa interativo, a apresentação de 5 minutos e a publicação online — em linguagem simples, auditável e segura.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-top" href="apresentacao.html">← Voltar à Apresentação</a>
+        <a class="btn-top" href="programa.html">Abrir Programa</a>
+        <button class="btn-top" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ETAPA 1: COLETA -->
+    <section class="stage s-teal">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <span class="step-num">1</span>
+          <div>
+            <h2>Busca e Coleta nas 6 Fontes Públicas Oficiais</h2>
+            <div class="stage-sub">Extração automatizada diretamente de APIs abertas e normas do Governo Federal (2015–2026)</div>
+          </div>
+        </div>
+        <span class="stage-tag">100% Dados Públicos Abertos</span>
+      </div>
+      <div class="grid-6">
+        <div class="mini tinted">
+          <h3>🏛️ SIOP / MPO (SPARQL)</h3>
+          <p>Série oficial 2015–2026 da <strong>Ação 22BO / PO 0001</strong>: R$ 5,97 bi empenhados (10 anos) e R$ 693,2 mi em 2026.</p>
+        </div>
+        <div class="mini tinted">
+          <h3>🗺️ ANA / SNIRH (ArcGIS)</h3>
+          <p><strong>828 municípios</strong> da OCP Federal, 3,73 mi beneficiários (pico), 6.871 carros-pipa, OMs do Exército e polígonos WGS84.</p>
+        </div>
+        <div class="mini tinted">
+          <h3>💧 SISAGUA / MS (OpenDataSUS)</h3>
+          <p><strong>1.612 cadastros</strong> de carros-pipa (2023–2026) em 274 cidades — usados como indicador de recorrência ativa.</p>
+        </div>
+        <div class="mini tinted">
+          <h3>📊 IBGE (SIDRA — Censo 2022)</h3>
+          <p>População oficial de todos os 5.570 municípios brasileiros e códigos territoriais únicos de 7 dígitos.</p>
+        </div>
+        <div class="mini tinted">
+          <h3>📑 CMAP / MPO (Avaliação 2023)</h3>
+          <p>Diagnóstico oficial: <strong>57%</strong> dos municípios dependem da OCP &gt;70% do tempo; cisternas superam o frete contínuo.</p>
+        </div>
+        <div class="mini tinted">
+          <h3>🏗️ MDS / MIDR / Novo PAC</h3>
+          <p>Custos oficiais: Cisterna 16 mil L (<strong>IN SESAN/MDS nº 51/2024</strong>: R$ 6.922–7.247), PAD (R$ 253 mil) e Poço Solar (R$ 200 mil).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETA 1 -> 2 -->
+    <div class="v-arrow">
+      <svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 2 V26 M5 19 L13 29 L21 19" stroke="#1f5c52" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="v-arrow-label">Cruzamento pelo Código IBGE (7 dígitos) + Checagem Profunda em Sandbox</span>
+    </div>
+
+    <!-- ETAPA 2: LIMPEZA, GEORREFERENCIAMENTO E CHECAGENS -->
+    <section class="stage s-blue">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <span class="step-num">2</span>
+          <div>
+            <h2>Georreferenciamento, Limpeza e Auditoria Profunda dos Dados</h2>
+            <div class="stage-sub">Verificação automatizada de somas, duplicados, coordenadas, outliers e coerência entre CSVs e HTMLs</div>
+          </div>
+        </div>
+        <span class="stage-tag">Auditoria Aprovada ✓</span>
+      </div>
+      <div class="grid-4">
+        <div class="mini blue">
+          <h3>📍 100% Georreferenciado</h3>
+          <p>Centróides (Lat/Lon WGS84) calculados dos polígonos oficiais: <strong>968 municípios com 0 coordenadas nulas</strong> e <strong>0 duplicados</strong>.</p>
+        </div>
+        <div class="mini warn">
+          <h3>🚨 Filtro de Outliers (SISAGUA)</h3>
+          <p>Identificados e sinalizados <strong>31 registros atípicos</strong> (ex.: 1 caminhão declarando 300 mil pessoas no RJ) sem apagar o dado bruto.</p>
+        </div>
+        <div class="mini blue">
+          <h3>⚖️ Fechamento Contábil SIOP</h3>
+          <p>Rateio municipal (85% crônicos / 15% sazonais) soma exatos <strong>R$ 693,16 mi</strong> (diferença de arredondamento: R$ 0,09 em 828 linhas).</p>
+        </div>
+        <div class="mini good">
+          <h3>🔍 Ajustes Pós-Checagem</h3>
+          <p>A checagem profunda corrigiu 3 detalhes finos: OPEX no Vídeo 3 (R$ 55,3 mi), ordenação de <em>PAD/Poços</em> no programa e arredondamento de 0,1 mi no Slide 4.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETA 2 -> 3 -->
+    <div class="v-arrow">
+      <svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 2 V26 M5 19 L13 29 L21 19" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="v-arrow-label">Base limpa alimenta o Modelo de Priorização e Economia (P1 a P4)</span>
+    </div>
+
+    <!-- ETAPA 3: MODELAGEM -->
+    <section class="stage s-amber">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <span class="step-num">3</span>
+          <div>
+            <h2>Modelagem da Solução para Reduzir Custos e Dependência</h2>
+            <div class="stage-sub">Critério técnico objetivo (Índice 0–100) calibrado ao público ativo contínuo (~1,59 mi/mês) e orçamento 2026</div>
+          </div>
+        </div>
+        <span class="stage-tag">Payback: 5,33 anos · +R$ 1,46 bi (10a)</span>
+      </div>
+      <div class="grid-4">
+        <div class="mini" style="border-top:3px solid #b91c1c">
+          <h3>P1 · Crítica (120 mun.)</h3>
+          <p>50% PAD/Poço Solar + 50% Cisternas 16 mil L.<br><strong>CAPEX:</strong> R$ 836,8 mi · <strong>Payback:</strong> 5,1a</p>
+        </div>
+        <div class="mini" style="border-top:3px solid #d97706">
+          <h3>P2 · Alta (200 mun.)</h3>
+          <p>60% Cisternas 16 mil L + 40% PAD/Poço Solar.<br><strong>CAPEX:</strong> R$ 880,3 mi · <strong>Payback:</strong> 5,6a</p>
+        </div>
+        <div class="mini" style="border-top:3px solid #0f766e">
+          <h3>P3 · Média (152 mun.)</h3>
+          <p>70% Cisternas 16 mil L + 30% Poços Solares.<br><strong>CAPEX:</strong> R$ 398,0 mi · <strong>Payback:</strong> 6,6a</p>
+        </div>
+        <div class="mini" style="border-top:3px solid #475569">
+          <h3>P4 · Residual (356 mun.)</h3>
+          <p>Sem obra pesada: OCP sazonal + telemetria satelital (-15%).<br><strong>CAPEX:</strong> R$ 1,6 mi · <strong>Payback:</strong> 0,1a</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETA 3 -> 4 -->
+    <div class="v-arrow">
+      <svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 2 V26 M5 19 L13 29 L21 19" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="v-arrow-label">Empacotamento em 4 Entregáveis Autocontidos + Publicação Pública no GitHub Pages</span>
+    </div>
+
+    <!-- ETAPA 4: ENTREGÁVEIS E PUBLICAÇÃO (COM SETAS HORIZONTAIS) -->
+    <section class="stage s-good">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <span class="step-num">4</span>
+          <div>
+            <h2>Geração dos Produtos Finais e Publicação na Internet (GitHub Pages)</h2>
+            <div class="stage-sub">Todos os arquivos funcionam 100% offline e online via HTTPS — testados com retorno <code>HTTP 200 OK</code></div>
+          </div>
+        </div>
+        <span class="stage-tag">Repositório Público · HTTPS Ativo</span>
+      </div>
+
+      <div class="h-flow">
+        <div class="h-node">
+          <div>
+            <h3>1 · Bases de Dados</h3>
+            <p>6 arquivos <strong>CSV</strong> (UTF-8) + planilha <strong>XLSX</strong> (5 abas) + camadas <strong>GeoJSON</strong> prontas para Excel e QGIS.</p>
+          </div>
+          <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados" target="_blank">Abrir pasta dados/ →</a>
+        </div>
+        <div class="h-arrow"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12 H19 M14 6 L20 12 L14 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="h-node">
+          <div>
+            <h3>2 · Programa HTML</h3>
+            <p>Mapa clicável (828 mun.), gráfico SIOP, <strong>simulador financeiro ao vivo</strong> e exportação de CSV filtrado.</p>
+          </div>
+          <a href="programa.html" target="_blank">Abrir programa.html →</a>
+        </div>
+        <div class="h-arrow"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12 H19 M14 6 L20 12 L14 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="h-node">
+          <div>
+            <h3>3 · Apresentação (5 min)</h3>
+            <p>7 slides com os <strong>4 itens obrigatórios</strong>, cronômetro de 5 min, notas de fala (<code>N</code>) e links públicos.</p>
+          </div>
+          <a href="apresentacao.html" target="_blank">Abrir apresentacao.html →</a>
+        </div>
+        <div class="h-arrow"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12 H19 M14 6 L20 12 L14 18" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="h-node">
+          <div>
+            <h3>4 · Tutoriais &amp; GitHub</h3>
+            <p>3 vídeos-tutoriais narrados (pt-BR), guia <code>agentes.md</code> e publicação automatizada no GitHub Pages.</p>
+          </div>
+          <a href="tutoriais/central_videos_tutoriais_ocp.html" target="_blank">Abrir vídeos-tutoriais →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMADAS DE SEGURANÇA -->
+    <section class="sec-box">
+      <h2>🛡️ Seguranças e Controles de Governança Utilizados</h2>
+      <p class="sec-sub">Quatro camadas de proteção adotadas do início ao fim para garantir conformidade com LGPD, integridade técnica e segurança de credenciais:</p>
+      <div class="grid-4">
+        <div class="mini">
+          <h3>1. Zero Dados Pessoais</h3>
+          <p><strong>LGPD &amp; Regra da Aula:</strong> nenhum CPF, nome de beneficiário/pipeiro ou documento sigiloso foi enviado ao chat. Apenas dados públicos abertos.</p>
+        </div>
+        <div class="mini">
+          <h3>2. Execução em Sandbox</h3>
+          <p><strong>Isolamento padrão:</strong> cálculos, planilhas, HTMLs e auditorias rodaram em sandbox sem internet. Acesso externo ocorreu só com aprovação explícita do usuário.</p>
+        </div>
+        <div class="mini">
+          <h3>3. OAuth Sem Senhas no Chat</h3>
+          <p><strong>GitHub Device Flow:</strong> autenticação feita direto no navegador via código temporário (<code>gh auth login</code>) — nenhuma senha ou token foi colado na conversa.</p>
+        </div>
+        <div class="mini">
+          <h3>4. Código Auditável e Offline</h3>
+          <p><strong>Transparência total:</strong> fórmulas abertas, dado bruto preservado, zero bibliotecas externas (CDNs) e hospedagem com HTTPS obrigatório no GitHub Pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUADRO FINAL: RESUMO DA IA USADA E SEUS AGENTES -->
+    <section class="ai-summary">
+      <h2>
+        <span>🤖 Quadro Resumo — Inteligência Artificial Usada e Seus Agentes</span>
+        <span class="ai-badge">1 Agente Principal · 0 Subagentes</span>
+      </h2>
+      <p class="ai-sub">Registro objetivo e transparente da arquitetura de IA empregada na execução completa deste trabalho.</p>
+      <table class="ai-tbl">
+        <tbody>
+          <tr>
+            <th>Plataforma / Assistente Agêntico</th>
+            <td><strong>Google Antigravity</strong> — ambiente agêntico com execução controlada de ferramentas, leitura/escrita de arquivos e sandbox de segurança.</td>
+          </tr>
+          <tr>
+            <th>Modelo de IA Utilizado</th>
+            <td><strong>Gemini</strong> (modelo de alta capacidade e raciocínio avançado, operado em português).</td>
+          </tr>
+          <tr>
+            <th>Quantos e Quais Agentes Foram Usados</th>
+            <td><strong>1 único agente principal coordenador (Antigravity)</strong> operando em fluxo contínuo e rastreável. <strong>Nenhum subagente paralelo (0 subagentes)</strong> foi acionado — todas as etapas (pesquisa, coleta, modelagem, auditoria, desenvolvimento HTML e publicação) ficaram centralizadas sob supervisão direta do usuário.</td>
+          </tr>
+          <tr>
+            <th>Ferramentas Acionadas pelo Agente</th>
+            <td><strong>Busca Web</strong> (levantamento de normas MDS/MIDR/CMAP) · <strong>Scripts PowerShell / .NET em Sandbox</strong> (integração de 4 APIs oficiais, cálculo de centróides WGS84, geração de CSV/XLSX/GeoJSON/HTML e auditoria) · <strong>GitHub CLI (<code>gh</code>) com OAuth</strong> (criação do repositório público, upload e ativação do GitHub Pages).</td>
+          </tr>
+          <tr>
+            <th>Divisão de Papéis (Humano + IA)</th>
+            <td><strong>Servidor (Humano):</strong> escolheu o problema (Opção 2), definiu prompts em etapas, aprovou acessos externos/autenticação, validou as premissas e conduz a apresentação oral de 5 minutos.<br><strong>Agente de IA:</strong> acelerou a coleta multi-fonte, o georreferenciamento, os cálculos econômicos, a checagem de inconsistências e a geração dos produtos finais.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <footer class="footer-bar">
+    <span>Repositório Público: <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica" target="_blank">github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica</a></span>
+    <span>Documentação para Agentes: <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/blob/main/agentes.md" target="_blank">agentes.md</a> · Atualizado em 30/11/2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
