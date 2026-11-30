@@ -360,6 +360,20 @@
 
   <!-- TAB 3: INTERVENÇÃO & SIMULADOR -->
   <section id="tab-simulador" class="panel">
+    <div class="card" style="background:linear-gradient(180deg,#ffffff 0%,#f2f8f6 100%)">
+      <h2>Como Foi Montado e Usado o Índice Objetivo de Prioridade (0–100)</h2>
+      <p class="subtitle">Para eliminar escolhas subjetivas ou políticas, cada um dos 828 municípios da OCP Federal recebeu uma nota técnica de <strong>0 a 100</strong> composta por quatro critérios públicos e auditáveis:</p>
+      <div class="kpi-grid" style="margin-bottom:10px">
+        <div class="kpi alert"><div class="label">Peso 40% · Escala Log</div><div class="val" style="font-size:1.1rem">Beneficiários (ANA)</div><div class="sub"><code>ln(1+ben)/ln(1+máx) × 40</code> — mede demanda absoluta sem deixar cidades grandes "esmagarem" municípios pequenos.</div></div>
+        <div class="kpi" style="border-top-color:var(--p2)"><div class="label">Peso 30% · Proporcional</div><div class="val" style="font-size:1.1rem">% População Atendida</div><div class="sub"><code>min(%pop, 100)/100 × 30</code> — captura o grau de dependência extrema da população local em relação ao pipa.</div></div>
+        <div class="kpi blue"><div class="label">Peso 20% · Escala Log</div><div class="val" style="font-size:1.1rem">Frota de Carros-Pipa</div><div class="sub"><code>ln(1+carros)/ln(1+máx) × 20</code> — reflete a complexidade logística, dispersão de rotas e pressão de frete.</div></div>
+        <div class="kpi good"><div class="label">Peso 10% · Bônus Ativo</div><div class="val" style="font-size:1.1rem">Recorrência SISAGUA</div><div class="sub"><code>+10 pts</code> se houve registro ativo de carro-pipa entre <strong>2023–2026</strong> no Ministério da Saúde.</div></div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--ink);background:#fff;border:1px solid var(--border);border-left:4px solid var(--primary);padding:9px 13px;border-radius:7px">
+        <strong>Como foi usado na decisão:</strong> os 828 municípios foram ordenados do maior ao menor índice (<code>#1</code> a <code>#828</code>). Alinhado ao diagnóstico do <strong>CMAP/MPO (2023)</strong> de que <strong>57%</strong> formam o núcleo crônico, os <strong>472 primeiros</strong> (<code>P1: #1–120</code>, <code>P2: #121–320</code> e <code>P3: #321–472</code>) recebem obras hídricas definitivas; os <strong>356 restantes</strong> (<code>P4: #473–828</code>) permanecem em contingência emergencial com rastreamento satelital, evitando CAPEX ocioso.
+      </div>
+    </div>
+
     <div class="tier-cards">
       <div class="tier-card t-P1">
         <h3><span>P1 — Crítica</span><span class="badge b-P1">120 mun.</span></h3>
@@ -563,7 +577,10 @@
     <div class="card">
       <h2>Fórmulas e Premissas do Modelo de Priorização</h2>
       <ul style="padding-left:20px;font-size:0.84rem;color:var(--muted);line-height:1.7">
-        <li><strong>Índice de Prioridade (0–100):</strong> <code>40% × log(Beneficiários) + 30% × (% População Atendida) + 20% × log(Carros-Pipa) + 10% × (Recorrência Ativa SISAGUA 2023–2026)</code>.</li>
+        <li><strong>Índice Objetivo de Prioridade (0–100) — Fórmula Exata e Uso Operacional:</strong>
+          <code>Índice = 40 × [ln(1 + Beneficiários) / ln(1 + Máx_Benef)] + 30 × [min(%Pop_Atendida, 100) / 100] + 20 × [ln(1 + Carros_Pipa) / ln(1 + Máx_Carros)] + 10 × I(SISAGUA_2023_2026 &gt; 0)</code>.
+          O uso de <strong>escala logarítmica</strong> nos indicadores de porte absoluto (beneficiários e frota) impede que poucos municípios muito populosos dominem todo o ranking, equilibrando volume total com intensidade relativa (<code>% da população dependente</code>) e evidência recente de continuidade (<code>SISAGUA 2023–2026</code>). A ordenação decrescente de <code>#1</code> a <code>#828</code> define objetivamente as faixas: <strong>P1 Crítica (#1–120)</strong>, <strong>P2 Alta (#121–320)</strong>, <strong>P3 Média (#321–472)</strong> e <strong>P4 Emergencial Residual (#473–828)</strong>.
+        </li>
         <li><strong>Segmentação Alinhada ao CMAP (57% Núcleo Crônico):</strong> Os 472 municípios mais críticos (P1=120, P2=200, P3=152; 57% do total) recebem intervenções hídricas estruturantes (calibradas ao público ativo contínuo de ~1,59 milhão de pessoas/mês, consistente com os relatórios do MIDR 2023–2025). Os 356 municípios restantes (P4=43%) permanecem em regime estritamente emergencial com telemetria satelital.</li>
         <li><strong>Rateio Orçamentário Transparente:</strong> Como o PO <code>0001</code> no SIOP possui localizador nacional (<code>Subtítulo 0001</code>) descentralizado via TED ao Exército, os valores financeiros municipais representam rateio proporcional auditável (85% do orçamento alocado ao núcleo crônico P1–P3 e 15% ao contingente sazonal P4, somando exatamente R$ 693,16 milhões no cenário 2026 ou R$ 597,45 milhões na média 2017–2026).</li>
         <li><strong>Manutenção (OPEX) e Reserva Emergencial:</strong> O modelo contabiliza OPEX anual (1,5%/ano sobre cisternas, R$ 18 mil/ano por dessalinizador PAD e R$ 12 mil/ano por poço solar) e mantém 25%–30% de reserva da OCP para secas plurianuais extremas.</li>
