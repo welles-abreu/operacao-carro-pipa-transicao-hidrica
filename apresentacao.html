@@ -227,12 +227,12 @@
     <div class="body-content">
       <div class="grid-4">
         <div class="metric-card red">
-          <div class="m-lbl">Empenhado (2017–2026)</div>
+          <div class="m-lbl">Empenhado (2017–2026*)</div>
           <div class="m-val">R$ 5,97 bi</div>
           <div class="m-sub">SIOP PO 0001 (Ação 22BO)</div>
         </div>
         <div class="metric-card red">
-          <div class="m-lbl">Empenhado em 2026</div>
+          <div class="m-lbl">Empenhado em 2026*</div>
           <div class="m-val">R$ 693,2 mi</div>
           <div class="m-sub">+27,8% frente a 2023 (R$ 542,5 mi)</div>
         </div>
@@ -250,8 +250,9 @@
 
       <div class="grid-2-asym" style="margin-top:4px">
         <div class="box white">
-          <h3>Evolução Orçamentária Oficial — SIOP PO 0001 (2017–2026, em R$ milhões)</h3>
+          <h3>Evolução Orçamentária Oficial — SIOP PO 0001 (2017–2026*, em R$ milhões)</h3>
           <div id="slideSiopChart"></div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;font-style:italic">*Dados de 2026 referentes ao acumulado até novembro de 2026 (SIOP/MPO).</div>
         </div>
         <div class="box alert" style="display:flex;flex-direction:column;justify-content:space-between">
           <div>
@@ -659,7 +660,7 @@ function renderSlideSiop() {
     const fill = r.ano === 2026 ? '#b91c1c' : '#266156';
     svg += `<rect x="${x}" y="${yOf(r.emp)}" width="${bw}" height="${h}" rx="3" fill="${fill}"/>`;
     svg += `<text x="${x+bw/2}" y="${yOf(r.emp)-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${fill}">${(r.emp/1e6).toFixed(0)}</text>`;
-    svg += `<text x="${x+bw/2}" y="${H-14}" text-anchor="middle" font-size="10" font-weight="600" fill="#17262e">${r.ano}</text>`;
+    svg += `<text x="${x+bw/2}" y="${H-14}" text-anchor="middle" font-size="10" font-weight="600" fill="${r.ano===2026?'#b91c1c':'#17262e'}">${r.ano===2026?'2026*':r.ano}</text>`;
   });
   svg += `</svg>`;
   document.getElementById('slideSiopChart').innerHTML = svg;
