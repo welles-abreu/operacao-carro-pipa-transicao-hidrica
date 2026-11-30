@@ -79,13 +79,18 @@ Ao recalcular ou atualizar projeções, preserve ou documente qualquer alteraç�
 * **Base Orçamentária (SIOP PO `0001`):**
   * Série exclusiva 2017–2026: **R$ 5,97 bilhões empenhados** (média **R$ 597,45 milhões/ano**).
   * Referência atual (2026): **R$ 693,16 milhões empenhados** (dotação atualizada R$ 772,49 milhões).
-* **Índice de Prioridade Municipal (0–100):**
-  * `40% × log(Beneficiários ANA) + 30% × (% População Atendida) + 20% × log(Carros-Pipa) + 10% × (Recorrência Ativa SISAGUA 2023–2026)`.
-* **Segmentação (alinhada ao achado do CMAP de 57% de núcleo crônico):**
-  * **P1 — Crítica (120 mun.):** 50% sistemas coletivos (PAD/Poço Solar) + 50% cisternas 16 mil L (redução alvo OCP: 75%).
-  * **P2 — Alta (200 mun.):** 40% sistemas coletivos + 60% cisternas 16 mil L (redução alvo OCP: 75%).
-  * **P3 — Média (152 mun.):** 30% poços solares + 70% cisternas 16 mil L (redução alvo OCP: 70%).
-  * **P4 — Emergencial Residual (356 mun.):** sem CAPEX pesado; mantém OCP sazonal com monitoramento satelital/telemetria (otimização logística de 15%).
+* **Índice Objetivo de Prioridade Municipal (0–100) — Montagem e Uso:**
+  * **Fórmula normalizada:**
+    `Índice = 40 × [ln(1 + Beneficiários_ANA) / ln(1 + Máx_Benef)] + 30 × [min(%Pop_Atendida, 100) / 100] + 20 × [ln(1 + Carros_Pipa) / ln(1 + Máx_Carros)] + 10 × I(SISAGUA_2023_2026 > 0)`
+  * **Por que escala logarítmica em Beneficiários e Carros-Pipa?** Evita distorção por concentração extrema: impede que poucos municípios muito populosos dominem o topo do ranking enquanto cidades menores, porém com 80%–100% da população dependente de carro-pipa, ficariam sub-representadas.
+  * **Justificativa dos pesos:** `40%` escala de demanda atendida + `30%` vulnerabilidade/dependência relativa da população + `20%` esforço logístico de frota + `10%` confirmação empírica de recorrência recente no SISAGUA (2023–2026).
+  * **Uso operacional:** ranqueia os 828 municípios da OCP Federal em ordem decrescente (`#1` a `#828`) sem subjetividade, definindo automaticamente os cortes alinhados ao achado do **CMAP/MPO (57% crônicos)**:
+    * **P1 — Crítica (`#1` a `#120`, 120 mun.):** 50% sistemas coletivos (PAD/Poço Solar) + 50% cisternas 16 mil L (redução alvo OCP: 75%).
+    * **P2 — Alta (`#121` a `#320`, 200 mun.):** 40% sistemas coletivos + 60% cisternas 16 mil L (redução alvo OCP: 75%).
+    * **P3 — Média (`#321` a `#472`, 152 mun.):** 30% poços solares + 70% cisternas 16 mil L (redução alvo OCP: 70%).
+    * **P4 — Emergencial Residual (`#473` a `#828`, 356 mun.):** sem CAPEX pesado; mantém OCP sazonal com monitoramento satelital/telemetria (otimização logística de 15%).
+* **Decisão Arquitetural de IA (1 Agente Principal / 0 Subagentes):**
+  * O projeto foi executado integralmente por **1 único agente coordenador (Google Antigravity / modelo Gemini)** devido à forte interdependência sequencial entre etapas (coleta → auditoria → modelagem → geração de CSV/HTML), à necessidade de consistência numérica absoluta entre todos os artefatos e à facilidade de supervisão e governança humana direta em cada acesso externo. Múltiplos subagentes só devem ser acionados em evoluções futuras com frentes independentes paralelizáveis.
 * **Custos Unitários Oficiais:**
   * **Cisterna de placas 16 mil L (IN SESAN/MDS nº 51/2024):** CE R$ 6.922,14; PE R$ 7.114,31; BA R$ 7.134,28; MG R$ 7.246,79; demais UFs do NE R$ 7.080,00 (família média rural: 3,5 pessoas; OPEX: 1,5%/ano).
   * **Sistema Dessalinizador (Programa Água Doce / MIDR):** R$ 253.000/unidade (~100 famílias; OPEX: R$ 18.000/ano).
