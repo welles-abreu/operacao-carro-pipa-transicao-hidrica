@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeo-Tutorial 1 — Como Fazer a Apresentação de 5 Minutos</title>
+<style>
+  :root {
+    --bg: #0c1519;
+    --panel: #122026;
+    --panel-2: #182a32;
+    --border: #25404b;
+    --ink: #ecf5f3;
+    --muted: #98b5b0;
+    --teal: #2ea38c;
+    --teal-dark: #1b695a;
+    --teal-soft: rgba(46, 163, 140, 0.14);
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --good: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+  .topbar {
+    background: #091013;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .topbar-title { display: flex; align-items: center; gap: 10px; }
+  .vid-badge {
+    background: var(--teal); color: #05201a; font-weight: 800; font-size: 0.74rem;
+    padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .topbar h1 { font-size: 1.05rem; font-weight: 700; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel);
+    transition: all 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-color: var(--teal); background: var(--teal-dark); }
+
+  .container { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+
+  /* Cinema Video Stage */
+  .player-shell {
+    background: #060b0d;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 20% 20%, #153139 0%, #0a161b 65%, #071014 100%);
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    padding: 36px 52px 92px;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.99);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+  .scene-kicker {
+    font-size: 0.82rem; font-weight: 800; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scene h2 {
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    font-weight: 800; line-height: 1.15; color: #fff;
+    margin-bottom: 16px; letter-spacing: -0.015em;
+  }
+  .scene-lead { font-size: clamp(0.95rem, 1.3vw, 1.12rem); color: #cde2de; max-width: 880px; margin-bottom: 18px; }
+
+  .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 840px) {
+    .scene { padding: 20px 22px 86px; }
+    .cards-2, .cards-3, .cards-4 { grid-template-columns: 1fr; }
+    .stage-wrap { aspect-ratio: auto; min-height: 460px; }
+  }
+
+  .v-card {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(152, 181, 176, 0.22);
+    border-radius: 12px;
+    padding: 15px 17px;
+    backdrop-filter: blur(4px);
+    animation: popIn 0.5s ease both;
+  }
+  .v-card.accent { border-left: 4px solid var(--teal); background: rgba(46, 163, 140, 0.11); }
+  .v-card.warn   { border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.10); }
+  .v-card.good   { border-left: 4px solid var(--good); background: rgba(74, 222, 128, 0.10); }
+  .v-card.alert  { border-left: 4px solid var(--red); background: rgba(239, 68, 68, 0.10); }
+  .v-card h3 { font-size: 0.94rem; color: #fff; margin-bottom: 5px; font-weight: 700; }
+  .v-card p, .v-card li { font-size: 0.84rem; color: #cfe2de; line-height: 1.45; }
+  .v-card ul { padding-left: 16px; margin-top: 4px; }
+  .v-card li { margin-bottom: 3px; }
+  .big-num { font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; color: #fff; margin: 3px 0; }
+  .analogy {
+    margin-top: 12px; background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #e0f2fe;
+  }
+  .analogy strong { color: #7dd3fc; }
+  .say-box {
+    margin-top: 12px; background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #dcfce7;
+  }
+  .say-box strong { color: #86efac; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Synchronized Subtitles Overlay */
+  .subtitle-bar {
+    position: absolute; left: 28px; right: 28px; bottom: 16px;
+    background: rgba(4, 10, 13, 0.88);
+    border: 1px solid rgba(46, 163, 140, 0.45);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+    color: #f8fafc;
+    text-align: center;
+    line-height: 1.4;
+    z-index: 10;
+    transition: opacity 0.2s;
+  }
+  .subtitle-bar.hidden { opacity: 0; pointer-events: none; }
+
+  /* Speaking wave badge */
+  .voice-wave {
+    position: absolute; top: 18px; right: 22px; z-index: 12;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(6, 14, 18, 0.82); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; color: var(--muted);
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars span { width: 3px; height: 4px; background: var(--teal); border-radius: 2px; transition: height 0.15s; }
+  .voice-wave.speaking .bars span { animation: eq 0.6s infinite ease-in-out alternate; }
+  .voice-wave.speaking .bars span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking .bars span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking .bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes eq { from { height: 3px; } to { height: 12px; } }
+
+  /* Big Start Overlay */
+  .start-overlay {
+    position: absolute; inset: 0; z-index: 20;
+    background: rgba(5, 11, 14, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .start-overlay.hidden { opacity: 0; pointer-events: none; }
+  .play-circle {
+    width: 82px; height: 82px; border-radius: 50%;
+    background: var(--teal); color: #05201a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; box-shadow: 0 0 0 12px rgba(46, 163, 140, 0.22);
+    margin-bottom: 16px; transition: transform 0.15s;
+  }
+  .start-overlay:hover .play-circle { transform: scale(1.07); }
+  .start-overlay h3 { font-size: 1.35rem; color: #fff; margin-bottom: 6px; }
+  .start-overlay p { font-size: 0.9rem; color: var(--muted); max-width: 520px; }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: #0d181d;
+    padding: 12px 18px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .timeline {
+    display: flex; gap: 4px; margin-bottom: 10px;
+  }
+  .seg {
+    flex: 1; height: 7px; background: #213740; border-radius: 99px;
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  .seg .fill {
+    height: 100%; width: 0%; background: var(--teal); transition: width 0.2s linear;
+  }
+  .seg.done .fill { width: 100%; }
+  .ctrl-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button.cbtn {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  button.cbtn:hover { background: var(--teal-dark); border-color: var(--teal); }
+  button.cbtn.primary { background: var(--teal); color: #041d17; border-color: var(--teal); font-weight: 700; }
+  select.csel {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 5px 8px; border-radius: 7px; font-size: 0.78rem; max-width: 210px;
+  }
+  .time-lbl { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+
+  /* Chapters + Study Sheet below player */
+  .below-grid { display: grid; grid-template-columns: 310px 1fr; gap: 18px; margin-top: 20px; }
+  @media (max-width: 900px) { .below-grid { grid-template-columns: 1fr; } }
+  .box-dark {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .box-dark h3 { font-size: 0.96rem; color: #fff; margin-bottom: 10px; }
+  .chap-btn {
+    width: 100%; text-align: left; background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-radius: 8px; padding: 8px 10px;
+    font-size: 0.82rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .chap-btn:hover { background: var(--panel-2); color: #fff; }
+  .chap-btn.active { background: var(--teal-soft); border-color: var(--teal); color: #fff; font-weight: 700; }
+
+  .qa-item {
+    border-bottom: 1px solid var(--border); padding: 10px 0;
+  }
+  .qa-item:last-child { border-bottom: none; }
+  .qa-q { font-size: 0.88rem; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+  .qa-a { font-size: 0.84rem; color: #d5e6e2; }
+
+  code { background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">
+    <span class="vid-badge">Vídeo-Tutorial 1 de 3</span>
+    <h1>Preparação para a Apresentação de 5 Minutos (Aula 7 · 02/12)</h1>
+  </div>
+  <nav class="nav-links">
+    <a href="central_videos_tutoriais_ocp.html">Central de Vídeos</a>
+    <a href="video_01_tutorial_apresentacao.html" class="active">Vídeo 1 · Apresentação</a>
+    <a href="video_02_tutorial_programa.html" class="">Vídeo 2 · Programa</a>
+    <a href="video_03_tutorial_dados.html" class="">Vídeo 3 · Dados</a>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="player-shell">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="voice-wave" id="voiceWave">
+        <div class="bars"><span></span><span></span><span></span><span></span></div>
+        <span id="voiceStatus">Pronto para narrar</span>
+      </div>
+
+      <div class="scene"><div class="scene-kicker">Cena 1 · Abertura e Estratégia</div>
+<h2>Você não precisa decorar nada — basta contar 1 história em 4 passos</h2>
+<p class="scene-lead">A apresentação dura exatamente <strong>5 minutos</strong> (300 segundos) e já vem com cronômetro embutido e notas de fala na tecla <code>N</code>.</p>
+<div class="cards-4">
+  <div class="v-card alert"><h3>1. Problema</h3><div class="big-num">0:55</div><p>Por que o gasto do carro-pipa não para de crescer?</p></div>
+  <div class="v-card accent"><h3>2. Prompt</h3><div class="big-num">0:50</div><p>Como você pediu ao agente (sem dados sigilosos)</p></div>
+  <div class="v-card good"><h3>3. Resultado</h3><div class="big-num">2:10</div><p>Mapa + Plano de obras + Economia de R$ 1,46 bi</p></div>
+  <div class="v-card warn"><h3>4. Lição</h3><div class="big-num">0:45</div><p>IA dá velocidade; o servidor valida os dados</p></div>
+</div>
+<div class="say-box"><strong>Dica de ouro antes de começar:</strong> Clique em <strong>Iniciar</strong> no cronômetro lá embaixo do slide na hora que começar a falar. Sobram 20 segundos para capa e encerramento!</div></div>
+<div class="scene"><div class="scene-kicker">Cena 2 · Slide 1 (Capa — 0:20)</div>
+<h2>Abertura limpa: tema claro + selo de governança logo nos primeiros 20 segundos</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>3 coisas para dizer na Capa</h3>
+    <ul>
+      <li>"Escolhi a <strong>Opção 2</strong> (problema do trabalho), realizado individualmente."</li>
+      <li>"O tema é <strong>reduzir custos e dependência da Operação Carro-Pipa</strong>."</li>
+      <li>"Usei apenas <strong>dados públicos abertos oficiais</strong>, sem nenhum dado pessoal ou restrito."</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Por que isso funciona tão bem?</h3>
+    <p>A instrução da atividade exige explicitamente que <strong>nenhum dado pessoal ou restrito</strong> vá para o chat. Mencionar isso logo no início já garante tranquilidade e credibilidade diante da turma.</p>
+  </div>
+</div>
+<div class="say-box"><strong>Fala pronta:</strong> "Bom dia. Escolhi a Opção 2, trabalhando sozinho, sobre como reduzir custos e dependência da Operação Carro-Pipa usando exclusivamente dados públicos abertos."</div></div>
+<div class="scene"><div class="scene-kicker">Cena 3 · Slide 2 — Item 1: O Problema (0:55)</div>
+<h2>O paradoxo da "Emergência Permanente": pagar frete todo ano sem resolver a sede</h2>
+<div class="cards-3">
+  <div class="v-card alert"><h3>R$ 5,97 bilhões</h3><p>Empenhados em 10 anos (2017–2026) só na Operação Carro-Pipa (SIOP).</p></div>
+  <div class="v-card alert"><h3>R$ 693 milhões</h3><p>Empenhados só em 2026 — subiu quase 28% desde 2023.</p></div>
+  <div class="v-card warn"><h3>57% crônicos</h3><p>Mais da metade das cidades depende de pipa &gt;70% do tempo (CMAP/MPO).</p></div>
+</div>
+<div class="analogy"><strong>Analogia simples para usar na aula:</strong> "Continuar só com carro-pipa nos municípios crônicos é como pagar diária de hotel durante dez anos em vez de construir uma casa."</div></div>
+<div class="scene"><div class="scene-kicker">Cena 4 · Slide 3 — Item 2: O Pedido (Prompt) (0:50)</div>
+<h2>Mostre que você conduziu o agente em 3 degraus — não em um pedido solto</h2>
+<div class="cards-3">
+  <div class="v-card accent"><h3>Passo 1 · Diagnóstico</h3><p>"Busque os dados públicos dos últimos 10 anos da Operação Carro-Pipa."</p></div>
+  <div class="v-card accent"><h3>Passo 2 · Geodados</h3><p>"Crie uma tabela completa e georreferenciada com valores e beneficiários."</p></div>
+  <div class="v-card good"><h3>Passo 3 · Solução</h3><p>"Proponha ações para reduzir custos e gere programa HTML, apresentação e CSVs com fontes."</p></div>
+</div>
+<div class="say-box"><strong>O que o avaliador quer ouvir aqui:</strong> Que você soube <strong>iterar</strong> (pedir por etapas), <strong>exigir fontes oficiais</strong> e <strong>proteger a privacidade</strong> (zero dados pessoais).</div></div>
+<div class="scene"><div class="scene-kicker">Cena 5 · Slides 4 e 5 — Item 3: O Resultado Entregue (2:10)</div>
+<h2>Dois slides de impacto: primeiro onde está a dor (Mapa), depois como curar (ROI)</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>Slide 4 · O Diagnóstico (1:05)</h3>
+    <ul>
+      <li><strong>4 bases cruzadas:</strong> SIOP + ANA + SISAGUA + IBGE.</li>
+      <li><strong>828 municípios</strong> com coordenadas exatas no mapa.</li>
+      <li><strong>Regra 80/20:</strong> BA, CE, PE e PB somam <strong>80,2%</strong> dos beneficiários.</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Slide 5 · A Solução e Economia (1:05)</h3>
+    <ul>
+      <li><strong>Obras (P1–P3):</strong> 234,5 mil cisternas + 850 dessalinizadores + 1.218 poços solares.</li>
+      <li><strong>P4 (356 cidades):</strong> mantém carro-pipa sazonal + satélite (sem obra cara).</li>
+      <li><strong>Conta fecha:</strong> CAPEX <strong>R$ 2,12 bi</strong> → economiza <strong>R$ 397 mi/ano</strong> → se paga em <strong>5,3 anos</strong> → <strong>+R$ 1,46 bi</strong> em 10 anos.</li>
+    </ul>
+  </div>
+</div>
+<div class="analogy"><strong>Frase matadora no Slide 5:</strong> "Não acabamos com o carro-pipa do dia para a noite: deixamos 25% de reserva para secas extremas, mas tiramos o governo da dependência permanente."</div></div>
+<div class="scene"><div class="scene-kicker">Cena 6 · Slide 6 — Item 4: Lição Aprendida (0:45)</div>
+<h2>Maturidade técnica: IA acelera o trabalho, mas o humano audita a realidade</h2>
+<div class="cards-2">
+  <div class="v-card warn">
+    <h3>Achado Real #1 — Orçamento Nacional (SIOP)</h3>
+    <p>O SIOP não quebra o gasto por município (sai em bloco nacional para o Exército). <strong>Lição:</strong> jamais apresentar uma estimativa proporcional como se fosse dado contábil municipalizado.</p>
+  </div>
+  <div class="v-card alert">
+    <h3>Achado Real #2 — Erro de Digitação (SISAGUA)</h3>
+    <p>Um único caminhão-pipa no RJ estava cadastrado atendendo <strong>300 mil pessoas</strong>. <strong>Lição:</strong> dados abertos reais têm sujeira — precisamos auditar e filtrar outliers antes de decidir.</p>
+  </div>
+</div>
+<div class="say-box"><strong>Fechamento da lição:</strong> "O agente é um copiloto extraordinário para cruzar bases e prototipar, mas a responsabilidade pelas premissas e pela qualidade dos dados continua sendo nossa."</div></div>
+<div class="scene"><div class="scene-kicker">Cena 7 · Cola de Bolso — Memorize Apenas 5 Números</div>
+<h2>Com estes 5 números na ponta da língua, você domina os 5 minutos</h2>
+<div class="cards-4" style="grid-template-columns:repeat(5,1fr)">
+  <div class="v-card alert"><h3>Gasto 10 anos</h3><div class="big-num">R$ 5,97 bi</div><p>SIOP PO 0001</p></div>
+  <div class="v-card alert"><h3>Gasto 2026</h3><div class="big-num">R$ 693 mi</div><p>Empenhado atual</p></div>
+  <div class="v-card accent"><h3>Abrangência</h3><div class="big-num">828 mun.</div><p>80% em 4 UFs</p></div>
+  <div class="v-card warn"><h3>Investimento</h3><div class="big-num">R$ 2,12 bi</div><p>Cisternas+PAD+Poços</p></div>
+  <div class="v-card good"><h3>Retorno</h3><div class="big-num">5,3 anos</div><p>+R$ 1,46 bi em 10a</p></div>
+</div>
+<div class="say-box"><strong>Checklist do dia 02/12:</strong> 1) Abra <code>apresentacao_avaliacao_final_ocp.html</code> em tela cheia (F11) · 2) Deixe <code>programa_intervencao_ocp.html</code> aberto na aba ao lado caso peçam para ver ao vivo · 3) Clique em "Iniciar" no cronômetro de 5 min!</div></div>
+
+
+      <div class="subtitle-bar" id="subtitleBar">Clique em "Assistir Vídeo-Tutorial" para iniciar a narração em português.</div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="play-circle">▶</div>
+        <h3>Vídeo 1: Como Arrasar na Apresentação de 5 Minutos</h3>
+        <p>7 cenas narradas em português simples: ritmo de cada slide, o que falar na hora, os 5 números para memorizar e como responder perguntas.</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="timeline" id="timeline"></div>
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button class="cbtn primary" id="btnPlay">▶ Reproduzir</button>
+          <button class="cbtn" id="btnPrev">⏮ Cena Anterior</button>
+          <button class="cbtn" id="btnNext">⏭ Próxima Cena</button>
+          <button class="cbtn" id="btnReplay">↺ Repetir Cena</button>
+          <span class="time-lbl" id="sceneLbl">Cena 1 / 1</span>
+        </div>
+        <div class="ctrl-right">
+          <select class="csel" id="voiceSel" title="Voz de narração (pt-BR)"></select>
+          <select class="csel" id="rateSel" title="Velocidade">
+            <option value="0.9">0.9x (Devagar)</option>
+            <option value="1.05" selected>1.0x (Normal)</option>
+            <option value="1.2">1.2x (Rápido)</option>
+            <option value="1.35">1.35x (Revisão)</option>
+          </select>
+          <button class="cbtn" id="btnCC">CC: ON</button>
+          <button class="cbtn" id="btnMute">🔊 Som: ON</button>
+          <button class="cbtn" id="btnFS">⛶ Tela Cheia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="below-grid">
+    <div class="box-dark">
+      <h3>Capítulos do Vídeo</h3>
+      <div id="chapterList"></div>
+      <div style="margin-top:12px;font-size:0.76rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+        <strong>Dica:</strong> Para a melhor qualidade de voz neural em português (<em>Francisca</em> ou <em>Antonio</em>), abra este arquivo no <strong>Microsoft Edge</strong>. Atalhos: <code>Espaço</code> (play/pausa), <code>←</code>/<code>→</code> (trocar cena).
+      </div>
+    </div>
+    <div class="box-dark">
+      <h3>Perguntas Prováveis da Banca sobre a Apresentação (e Respostas Prontas)</h3>
+      <div class="qa-item"><div class="qa-q">Pergunta: De onde você tirou os custos das cisternas e dos dessalinizadores? Foram chutados?</div><div class="qa-a"><strong>Resposta simples:</strong> Não! Todos vieram de normas oficiais: Cisterna de 16 mil litros pela Instrução Normativa SESAN/MDS nº 51/2024 (~R$ 7.100 por unidade, variando por estado); Dessalinizador pelo Programa Água Doce do MIDR (R$ 253 mil por sistema para ~100 famílias); e Poço Solar pela faixa do Novo PAC/CODEVASF (R$ 200 mil).</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: Mas acabar com o carro-pipa não deixa pessoas sem água em secas extremas?</div><div class="qa-a"><strong>Resposta simples:</strong> Exatamente por isso o plano NÃO extingue a Operação Carro-Pipa! Mantemos 25% a 30% de reserva operacional nos municípios prioritários para secas plurianuais e preservamos 100% da OCP nos 356 municípios sazonais (P4), só otimizando a logística com rastreamento por satélite.</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: Por que fazer o trabalho sozinho e usando apenas dados abertos?</div><div class="qa-a"><strong>Resposta simples:</strong> Para cumprir rigorosamente a regra de segurança da informação da aula (nenhum dado pessoal ou sigiloso no chat) e provar que qualquer servidor consegue produzir diagnósticos estratégicos de alto nível usando APIs públicas federais.</div></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"title":"Visão Geral e Regra de Ouro dos 5 Minutos","dur":"0:35","script":"Olá! Este primeiro vídeo vai te preparar para fazer uma apresentação segura, clara e dentro dos cinco minutos na aula do dia dois de dezembro. A regra de ouro é simples: você não precisa decorar tudo nem ler os slides. Sua missão é contar uma história lógica em quatro passos: qual é o problema, o que você pediu ao agente de IA, o que ele entregou de concreto e qual lição prática você tirou disso."},{"title":"Slide 1 (Capa) — Começando com Segurança (0:20)","dur":"0:30","script":"No Slide 1, a Capa, gaste no máximo vinte segundos. Diga que você escolheu a Opção 2, um problema real do serviço público, fazendo o trabalho sozinho. E já destaque o selo verde no rodapé: todos os dados usados são cem por cento públicos e abertos — nenhum dado pessoal ou restrito foi enviado ao chat. Isso já mostra domínio das regras da atividade logo na largada."},{"title":"Slide 2 (Item 1) — Explicando o Problema (0:55)","dur":"0:40","script":"No Slide 2, explique o problema com uma frase forte: a Operação Carro-Pipa virou uma emergência permanente. Ela nasceu em 2012 para socorrer secas pontuais, mas nos últimos dez anos o governo já empenhou quase seis bilhões de reais — só em 2026 foram seiscentos e noventa e três milhões! E segundo auditoria do próprio Ministério do Planejamento, o CMAP, cinquenta e sete por cento dos municípios dependem do carro-pipa mais de setenta por cento do tempo. Ou seja: estamos pagando aluguel de água para sempre em vez de construir soluções definitivas."},{"title":"Slide 3 (Item 2) — Explicando o Prompt (0:50)","dur":"0:35","script":"No Slide 3, mostre como você conversou com o agente. O segredo aqui é mostrar que você não fez um pedido genérico — você construiu o trabalho em três passos claros. Primeiro pediu os dados dos últimos dez anos; depois pediu uma tabela georreferenciada com valores e beneficiários; e por fim pediu a proposta de solução econômica com os entregáveis prontos: programa em HTML, apresentação em HTML e planilhas CSV, sempre exigindo as fontes oficiais."},{"title":"Slides 4 e 5 (Item 3) — Apresentando os Resultados (2:10)","dur":"0:45","script":"Os Slides 4 e 5 são o coração da sua apresentação — reserve pouco mais de dois minutos para eles. No Slide 4, aponte para o mapa: o agente cruzou quatro bases federais diferentes e georreferenciou oitocentos e vinte e oito municípios. Destaque o efeito Pareto: apenas quatro estados — Bahia, Ceará, Pernambuco e Paraíba — concentram oitenta por cento de toda a demanda! Depois passe para o Slide 5 e mostre a solução: classificar as cidades de P1 a P4. Nas quatrocentas e setenta e duas cidades crônicas, construir cisternas, dessalinizadores e poços solares. Nas trezentas e cinquenta e seis sazonais, manter o pipa com rastreamento por satélite. Investindo dois vírgula doze bilhões, a conta anual cai cinquenta e sete por cento, a obra se paga em cinco vírgula três anos e economiza quase um bilhão e meio líquido em dez anos!"},{"title":"Slide 6 (Item 4) — A Lição Aprendida que Brilha (0:45)","dur":"0:40","script":"O Slide 6 é onde você ganha nota máxima em maturidade crítica. A grande lição aprendida é simples: a IA transforma semanas de coleta e programação em minutos, mas nunca substitui o olhar crítico do servidor público. Dê os dois exemplos reais que aconteceram no seu trabalho: primeiro, no orçamento federal, o dinheiro vai num bloco nacional para o Exército — então foi preciso deixar transparente que o valor por cidade é uma estimativa proporcional. Segundo, na base do Ministério da Saúde, encontramos um erro de digitação onde um único caminhão dizia atender trezentas mil pessoas! Sem checar, a conta ficaria errada."},{"title":"Os 5 Números de Ouro \u0026 Checklist Final","dur":"0:35","script":"Para fechar, guarde apenas cinco números na cabeça — com eles você responde qualquer pergunta sem olhar cola: seis bilhões gastos em dez anos; seiscentos e noventa e três milhões em 2026; oitocentos e vinte e oito municípios atendidos; dois vírgula doze bilhões de investimento estruturante; e cinco vírgula três anos de retorno, gerando um bilhão e meio de economia líquida em dez anos. No Slide 7, agradeça em dez segundos mostrando a tabela de fontes oficiais. Boa apresentação!"}];
+const sceneEls = Array.from(document.querySelectorAll('.scene'));
+const timeline = document.getElementById('timeline');
+const chapterList = document.getElementById('chapterList');
+const subtitleBar = document.getElementById('subtitleBar');
+const startOverlay = document.getElementById('startOverlay');
+const voiceWave = document.getElementById('voiceWave');
+const voiceStatus = document.getElementById('voiceStatus');
+const btnPlay = document.getElementById('btnPlay');
+const sceneLbl = document.getElementById('sceneLbl');
+const voiceSel = document.getElementById('voiceSel');
+const rateSel = document.getElementById('rateSel');
+
+let idx = 0, playing = false, muted = false, ccOn = true;
+let fallbackTimer = null, progressTimer = null, sceneStartTs = 0, sceneEstMs = 15000;
+let availableVoices = [];
+
+// Build timeline segments & chapters
+SCENES.forEach((s, i) => {
+  const seg = document.createElement('div');
+  seg.className = 'seg';
+  seg.innerHTML = '<div class="fill"></div>';
+  seg.title = `${i+1}. ${s.title}`;
+  seg.addEventListener('click', () => jumpTo(i, true));
+  timeline.appendChild(seg);
+
+  const cb = document.createElement('button');
+  cb.className = 'chap-btn';
+  cb.innerHTML = `<span>${i+1}. ${s.title}</span><span style="font-size:0.72rem;opacity:0.75">${s.dur}</span>`;
+  cb.addEventListener('click', () => jumpTo(i, true));
+  chapterList.appendChild(cb);
+});
+const segEls = Array.from(document.querySelectorAll('.seg'));
+const chapEls = Array.from(document.querySelectorAll('.chap-btn'));
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) {
+    voiceSel.innerHTML = '<option value="">Sem voz (modo legendas)</option>';
+    return;
+  }
+  const all = window.speechSynthesis.getVoices();
+  const pt = all.filter(v => (v.lang || '').toLowerCase().startsWith('pt'));
+  availableVoices = pt.length ? pt : all;
+  voiceSel.innerHTML = '';
+  if (!availableVoices.length) {
+    voiceSel.innerHTML = '<option value="">Voz padrão do navegador</option>';
+    return;
+  }
+  // Prioritize Brazilian neural voices
+  availableVoices.sort((a, b) => {
+    const score = v => {
+      const n = (v.name || '').toLowerCase();
+      const l = (v.lang || '').toLowerCase();
+      let s = l === 'pt-br' ? 10 : 0;
+      if (n.includes('francisca') || n.includes('antonio') || n.includes('natural') || n.includes('neural')) s += 20;
+      if (n.includes('google') || n.includes('maria') || n.includes('daniel')) s += 5;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+  availableVoices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${v.name} (${v.lang})`;
+    voiceSel.appendChild(o);
+  });
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function stopAudioAndTimers() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  voiceWave.classList.remove('speaking');
+}
+
+function updateUI() {
+  sceneEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  chapEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  segEls.forEach((el, i) => {
+    el.classList.toggle('done', i < idx);
+    if (i > idx) el.querySelector('.fill').style.width = '0%';
+    if (i < idx) el.querySelector('.fill').style.width = '100%';
+  });
+  sceneLbl.textContent = `Cena ${idx + 1} / ${SCENES.length}`;
+  subtitleBar.textContent = SCENES[idx].script;
+  btnPlay.textContent = playing ? '⏸ Pausar' : '▶ Reproduzir';
+}
+
+function startProgressTicker(estMs) {
+  sceneStartTs = Date.now();
+  sceneEstMs = estMs;
+  const fill = segEls[idx].querySelector('.fill');
+  fill.style.width = '0%';
+  progressTimer = setInterval(() => {
+    const pct = Math.min(98, ((Date.now() - sceneStartTs) / sceneEstMs) * 100);
+    fill.style.width = pct.toFixed(1) + '%';
+  }, 150);
+}
+
+function speakCurrentScene() {
+  stopAudioAndTimers();
+  updateUI();
+  if (!playing) { voiceStatus.textContent = 'Pausado'; return; }
+
+  const text = SCENES[idx].script;
+  const rate = parseFloat(rateSel.value) || 1.05;
+  const words = text.split(/\s+/).length;
+  const estMs = Math.max(5000, Math.round((words / (2.5 * rate)) * 1000));
+  startProgressTicker(estMs);
+
+  const advance = () => {
+    if (!playing) return;
+    segEls[idx].querySelector('.fill').style.width = '100%';
+    if (idx < SCENES.length - 1) {
+      idx++;
+      speakCurrentScene();
+    } else {
+      playing = false;
+      stopAudioAndTimers();
+      voiceStatus.textContent = 'Tutorial concluído ✓';
+      btnPlay.textContent = '↺ Assistir de novo';
+    }
+  };
+
+  if (muted || !('speechSynthesis' in window)) {
+    voiceStatus.textContent = muted ? 'Sem som (legendas)' : 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+    return;
+  }
+
+  try {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'pt-BR';
+    utt.rate = rate;
+    const vi = parseInt(voiceSel.value, 10);
+    if (!isNaN(vi) && availableVoices[vi]) utt.voice = availableVoices[vi];
+    utt.onstart = () => {
+      voiceWave.classList.add('speaking');
+      voiceStatus.textContent = 'Narrando (pt-BR)...';
+    };
+    utt.onend = () => {
+      voiceWave.classList.remove('speaking');
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      setTimeout(advance, 550);
+    };
+    utt.onerror = () => {
+      voiceWave.classList.remove('speaking');
+      voiceStatus.textContent = 'Modo legendas';
+    };
+    window.speechSynthesis.speak(utt);
+    // Safety fallback timer in case browser blocks speech without firing onend
+    fallbackTimer = setTimeout(() => {
+      if (playing && !window.speechSynthesis.speaking) advance();
+    }, estMs + 5000);
+  } catch (e) {
+    voiceStatus.textContent = 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+  }
+}
+
+function jumpTo(newIdx, autoPlay) {
+  startOverlay.classList.add('hidden');
+  idx = Math.max(0, Math.min(SCENES.length - 1, newIdx));
+  if (autoPlay !== undefined) playing = autoPlay;
+  speakCurrentScene();
+}
+
+startOverlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  playing = true;
+  speakCurrentScene();
+});
+
+btnPlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  if (!playing && idx === SCENES.length - 1 && segEls[idx].querySelector('.fill').style.width === '100%') {
+    idx = 0;
+  }
+  playing = !playing;
+  speakCurrentScene();
+});
+document.getElementById('btnPrev').addEventListener('click', () => jumpTo(idx - 1, playing));
+document.getElementById('btnNext').addEventListener('click', () => jumpTo(idx + 1, playing));
+document.getElementById('btnReplay').addEventListener('click', () => jumpTo(idx, true));
+document.getElementById('btnCC').addEventListener('click', e => {
+  ccOn = !ccOn;
+  subtitleBar.classList.toggle('hidden', !ccOn);
+  e.target.textContent = ccOn ? 'CC: ON' : 'CC: OFF';
+});
+document.getElementById('btnMute').addEventListener('click', e => {
+  muted = !muted;
+  e.target.textContent = muted ? '🔇 Som: OFF' : '🔊 Som: ON';
+  if (playing) speakCurrentScene();
+});
+document.getElementById('btnFS').addEventListener('click', () => {
+  const el = document.getElementById('stageWrap');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+rateSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+voiceSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); btnPlay.click(); }
+  else if (e.key === 'ArrowRight') jumpTo(idx + 1, playing);
+  else if (e.key === 'ArrowLeft') jumpTo(idx - 1, playing);
+});
+
+updateUI();
+</script>
+</body>
+</html>
