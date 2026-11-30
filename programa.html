@@ -1014,7 +1014,8 @@ function getFilteredTableRows() {
     return true;
   });
   rows.sort((a,b) => {
-    const va = a[tblSortCol], vb = b[tblSortCol];
+    const valOf = (obj, col) => col === 'pad' ? (obj.pad + obj.poco) : obj[col];
+    const va = valOf(a, tblSortCol), vb = valOf(b, tblSortCol);
     if (typeof va === 'number' && typeof vb === 'number') return tblSortAsc ? va - vb : vb - va;
     return tblSortAsc ? String(va).localeCompare(String(vb), 'pt-BR') : String(vb).localeCompare(String(va), 'pt-BR');
   });
