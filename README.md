@@ -10,10 +10,10 @@ Diagnóstico georreferenciado de 10 anos e plano de intervenção estruturante p
 
 | Artefato | Acesso Direto na Internet | Descrição |
 | :--- | :--- | :--- |
-| **Apresentação (5 min)** | [Acessar Apresentação Online](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/apresentacao.html) | 7 slides executivos com os 4 itens obrigatórios, cronômetro de 5 min e notas de fala (`N`). |
+| **Apresentação (5 min)** | [Acessar Apresentação Online](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/apresentacao.html) | 8 slides executivos (com glossário), cronômetro de 5 min, notas de fala (`N`) e acesso direto ao Relatório MIDR. |
 | **Programa Interativo** | [Abrir Programa Interativo](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/programa.html) | Mapa clicável (828 mun.), série SIOP (2015–2026), simulador de economia ao vivo e exportação CSV. |
-| **Base de Dados (CSVs)** | [Explorar Pasta de Dados](https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados) | 6 arquivos CSV auditáveis (UTF-8) + planilha completa `.xlsx` (5 abas). |
-| **Relatório Executivo (MIDR)** | [Abrir Relatório Completo](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/relatorio_executivo_midr.html) | Nota técnica/relatório ao Secretário Executivo do MIDR com Matriz 5W2H, comparativo anual 2027–2036 e agenda de 90 dias. |
+| **Base de Dados (CSVs)** | [Explorar Pasta de Dados](https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados) | 7 arquivos CSV auditáveis (UTF-8) + planilha completa `.xlsx` (5 abas). |
+| **Relatório Executivo (MIDR)** | [Abrir Relatório Completo](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/relatorio_executivo_midr.html) | Nota técnica/relatório ao Secretário Executivo do MIDR com Matriz 5W2H, comparativo anual 2027–2036 e cronograma completo de obras dos 828 municípios (2027–2030). |
 | **Infográfico do Processo** | [Abrir Infográfico Visual](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/infografico.html) | Fluxograma ilustrativo com setas: fontes, checagens, seguranças e quadro resumo da IA usada. |
 | **Vídeos-Tutoriais** | [Central](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/tutoriais/central_videos_tutoriais_ocp.html) · [Vídeo 1](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/tutoriais/video_01_tutorial_apresentacao.html) · [Vídeo 2](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/tutoriais/video_02_tutorial_programa.html) · [Vídeo 3](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/tutoriais/video_03_tutorial_dados.html) | 3 vídeos-tutoriais narrados (pt-BR) explicando a apresentação, o programa e os dados. |
 | **Guia para Agentes** | [`agentes.md`](agentes.md) | Regras de governança, endpoints oficiais, metodologia e checklist de manutenção por agentes de IA. |
@@ -37,6 +37,7 @@ Diagnóstico georreferenciado de 10 anos e plano de intervenção estruturante p
 * [`04_microdados_sisagua_carro_pipa_2023_2026_georreferenciado.csv`](dados/04_microdados_sisagua_carro_pipa_2023_2026_georreferenciado.csv) — 1.612 cadastros de carros-pipa (2023–2026) com alerta de outliers.
 * [`05_plano_intervencao_priorizacao_municipios.csv`](dados/05_plano_intervencao_priorizacao_municipios.csv) — Ranqueamento P1–P4 dos 828 municípios com obras, CAPEX, OPEX, Payback e Economia em 10 anos.
 * [`06_resumo_cenarios_intervencao.csv`](dados/06_resumo_cenarios_intervencao.csv) — Resumo consolidado por nível de prioridade.
+* [`07_cronograma_obras_por_municipio_2027_2030.csv`](dados/07_cronograma_obras_por_municipio_2027_2030.csv) — Cronograma anual de sugestão de obras (2027–2030) para os 828 municípios com CAPEX, OPEX, gasto OCP e retorno líquido.
 * [`operacao_carro_pipa_completo_2016_2026.xlsx`](dados/operacao_carro_pipa_completo_2016_2026.xlsx) — Planilha Excel consolidada (5 abas).
 
 ## Fontes Oficiais
