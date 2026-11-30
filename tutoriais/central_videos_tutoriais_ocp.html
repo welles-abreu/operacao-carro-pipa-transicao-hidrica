@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Preparação — Vídeos-Tutoriais, Apresentação e Programa OCP</title>
+<style>
+  :root { --bg:#0c1519; --panel:#122026; --border:#25404b; --ink:#ecf5f3; --muted:#98b5b0; --teal:#2ea38c; --teal-dark:#1b695a; --good:#4ade80; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:34px 20px 60px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  .hero { background:linear-gradient(125deg,#12352f 0%,#162a33 100%); border:1px solid var(--border); border-radius:16px; padding:28px 32px; margin-bottom:24px; }
+  .hero .tag { display:inline-block; background:var(--teal); color:#04201a; font-weight:800; font-size:0.75rem; padding:3px 10px; border-radius:999px; text-transform:uppercase; }
+  .hero h1 { font-size:1.85rem; margin-top:10px; margin-bottom:8px; }
+  .hero p { color:#cbe2dd; font-size:0.96rem; max-width:820px; }
+  h2 { font-size:1.1rem; color:#7dd3fc; margin:22px 0 12px; text-transform:uppercase; letter-spacing:0.05em; }
+  .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; transition:transform .15s,border-color .15s; }
+  .card:hover { transform:translateY(-3px); border-color:var(--teal); }
+  .card .step { font-size:0.75rem; font-weight:800; color:var(--teal); text-transform:uppercase; }
+  .card h3 { font-size:1.12rem; margin:6px 0 8px; color:#fff; }
+  .card p { font-size:0.86rem; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+  .btn { display:inline-block; text-align:center; background:var(--teal); color:#04201a; text-decoration:none; font-weight:800; font-size:0.86rem; padding:10px 16px; border-radius:8px; }
+  .btn:hover { background:#3dc4a9; }
+  .btn.sec { background:#1c353f; color:#e6f4f0; border:1px solid var(--border); }
+  .btn.sec:hover { background:var(--teal-dark); }
+  .cheat { background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--good); border-radius:12px; padding:18px 22px; margin-top:22px; }
+  .cheat h3 { font-size:1rem; color:#86efac; margin-bottom:8px; }
+  .cheat ul { padding-left:18px; font-size:0.88rem; color:#d7eae6; line-height:1.65; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">Kit Completo de Preparação · Aula 7 · 02/12</span>
+    <h1>Central de Vídeos-Tutoriais — Operação Carro-Pipa</h1>
+    <p>Assista aos 3 vídeos narrados em português simples (recomendado abrir no <strong>Microsoft Edge</strong> para voz neural natural) para dominar a apresentação de 5 minutos, o programa interativo e todos os dados.</p>
+  </div>
+
+  <h2>1. Vídeos-Tutoriais Narrados (Estude na Ordem)</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div>
+        <div class="step">Vídeo 1 · ~4 min · 7 cenas</div>
+        <h3>Tutorial da Apresentação (5 min)</h3>
+        <p>Como conduzir cada slide no tempo certo, o que falar nos 4 itens obrigatórios, analogias fáceis e os 5 números para guardar na memória.</p>
+      </div>
+      <a class="btn" href="video_01_tutorial_apresentacao.html">▶ Assistir Vídeo 1</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="step">Vídeo 2 · ~3,5 min · 6 cenas</div>
+        <h3>Tutorial do Programa Interativo</h3>
+        <p>Tour guiado pelas 5 abas do aplicativo HTML: como usar o mapa clicável, o simulador de economia ao vivo e o roteiro de demonstração de 30 segundos.</p>
+      </div>
+      <a class="btn" href="video_02_tutorial_programa.html">▶ Assistir Vídeo 2</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="step">Vídeo 3 · ~4,5 min · 7 cenas</div>
+        <h3>Tutorial dos Dados e Conceitos</h3>
+        <p>Explicação sem "economês" dos 6 CSVs e de todas as siglas: SIOP, PO 0001, ANA vs. SISAGUA, CAPEX, OPEX, Payback, Rateio Pro-Rata e Outliers.</p>
+      </div>
+      <a class="btn" href="video_03_tutorial_dados.html">▶ Assistir Vídeo 3</a>
+    </div>
+  </div>
+
+  <h2>2. Materiais Prontos para o Dia da Apresentação (02/12)</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div>
+        <div class="step">Entregável Principal</div>
+        <h3>Apresentação de 5 Minutos (HTML)</h3>
+        <p>7 slides executivos com cronômetro regressivo de 5:00 e notas de fala na tecla <code>N</code>.</p>
+      </div>
+      <a class="btn sec" href="../apresentacao.html">Abrir Apresentação →</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="step">Demonstração / Ferramenta</div>
+        <h3>Programa Interativo (HTML)</h3>
+        <p>Mapa georreferenciado (828 mun.), gráfico SIOP, simulador em tempo real e exportação CSV.</p>
+      </div>
+      <a class="btn sec" href="../programa.html">Abrir Programa →</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="step">Bases de Dados</div>
+        <h3>Planilha Completa (XLSX) &amp; 6 CSVs</h3>
+        <p>Todos os microdados auditáveis na mesma pasta <code>output/</code> prontos para abrir no Excel ou QGIS.</p>
+      </div>
+      <a class="btn sec" href="../dados/05_plano_intervencao_priorizacao_municipios.csv">Abrir CSV de Intervenção →</a>
+    </div>
+  </div>
+
+  <div class="cheat">
+    <h3>Cola Rápida — Os 5 Números de Ouro (para falar com segurança sem ler)</h3>
+    <ul>
+      <li><strong>R$ 5,97 bilhões</strong> empenhados em 10 anos (2017–2026) no SIOP (PO 0001) — e <strong>R$ 693,2 milhões</strong> só em 2026.</li>
+      <li><strong>57% dos municípios</strong> dependem do carro-pipa há mais de 70% do tempo (auditoria CMAP/MPO 2023).</li>
+      <li><strong>828 municípios federais</strong> georreferenciados — e <strong>4 estados (BA, CE, PE, PB)</strong> concentram <strong>80,2%</strong> dos beneficiários.</li>
+      <li><strong>R$ 2,12 bilhões de investimento (CAPEX)</strong> em 234,5 mil cisternas + 850 dessalinizadores + 1.218 poços solares (mantendo 25% de reserva).</li>
+      <li><strong>Payback em 5,3 anos</strong>, reduzindo <strong>57,3% do gasto líquido anual</strong> (R$ 397,3 mi/ano) e gerando <strong>+R$ 1,46 bilhão</strong> de economia líquida em 10 anos.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
