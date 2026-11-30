@@ -318,6 +318,20 @@
         </div>
         <span class="stage-tag">Payback: 5,33 anos · +R$ 1,46 bi (10a)</span>
       </div>
+      <div class="mini" style="background:#fffdf5;border:1.5px solid #f3d796;margin-bottom:13px;padding:13px 16px">
+        <h3 style="font-size:0.93rem;color:#92400e;margin-bottom:6px">📐 Como é Montado e Usado o Índice Objetivo de Prioridade (0–100)</h3>
+        <p style="font-size:0.81rem;color:var(--ink);margin-bottom:8px">
+          Em vez de escolher municípios de forma subjetiva, cada uma das <strong>828 cidades</strong> recebeu uma nota técnica de <strong>0 a 100</strong> somando 4 critérios públicos:
+          <strong>40% Beneficiários</strong> (em <em>escala logarítmica</em>, para evitar que grandes municípios escondam cidades pequenas igualmente dependentes) +
+          <strong>30% % da População Atendida</strong> (mede a vulnerabilidade relativa) +
+          <strong>20% Frota de Carros-Pipa</strong> (em <em>escala logarítmica</em>, refletindo o esforço logístico) +
+          <strong>10% Recorrência Ativa no SISAGUA (2023–2026)</strong> (bônus para cidades que seguem precisando de pipa hoje).
+        </p>
+        <p style="font-size:0.8rem;color:var(--muted)">
+          <strong>Uso no plano:</strong> ordenando as cidades do maior ao menor índice (<code>#1</code> a <code>#828</code>), aplicou-se o corte oficial do <strong>CMAP/MPO (57% crônicos)</strong>: os <strong>472 primeiros</strong> (<code>P1: #1–120</code>, <code>P2: #121–320</code>, <code>P3: #321–472</code>) recebem infraestrutura permanente, enquanto os <strong>356 últimos</strong> (<code>P4: #473–828</code>) permanecem no carro-pipa sazonal com telemetria satelital.
+        </p>
+      </div>
+
       <div class="grid-4">
         <div class="mini" style="border-top:3px solid #b91c1c">
           <h3>P1 · Crítica (120 mun.)</h3>
@@ -436,6 +450,13 @@
           <tr>
             <th>Quantos e Quais Agentes Foram Usados</th>
             <td><strong>1 único agente principal coordenador (Antigravity)</strong> operando em fluxo contínuo e rastreável. <strong>Nenhum subagente paralelo (0 subagentes)</strong> foi acionado — todas as etapas (pesquisa, coleta, modelagem, auditoria, desenvolvimento HTML e publicação) ficaram centralizadas sob supervisão direta do usuário.</td>
+          </tr>
+          <tr>
+            <th>Por Que Foi Usado Apenas 1 Agente? (Justificativa da Decisão)</th>
+            <td><strong>Decisão deliberada por 3 razões técnicas e de governança:</strong><br>
+              <strong>1) Fluxo sequencial interdependente:</strong> cada etapa dependia exatamente do resultado validado da anterior (coleta das APIs → limpeza/auditoria → calibração financeira → CSVs/JSON → geração dos HTMLs sincronizados), não havendo frentes isoladas para paralelizar.<br>
+              <strong>2) Consistência única de números:</strong> manter um único contexto evitou divergências de premissas, fórmulas ou arredondamentos entre planilhas, programa interativo, apresentação e vídeos-tutoriais.<br>
+              <strong>3) Governança e controle humano direto:</strong> uma linha única de execução simplificou a auditoria, evitou conflitos de escrita nos mesmos arquivos e manteve aprovação humana explícita em cada passo externo (reservando múltiplos agentes para projetos maiores com módulos realmente independentes).</td>
           </tr>
           <tr>
             <th>Ferramentas Acionadas pelo Agente</th>
