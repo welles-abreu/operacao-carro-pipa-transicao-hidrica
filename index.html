@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transição Hídrica — Operação Carro-Pipa (Repositório Público)</title>
+<style>
+  :root { --bg:#f4f7f6; --card:#fff; --ink:#16242c; --muted:#526570; --teal:#1f5c52; --teal-d:#143f38; --border:#d4e2de; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:34px 20px 60px; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  .hero { background:linear-gradient(125deg,var(--teal-d),var(--teal)); color:#fff; border-radius:16px; padding:32px 36px; margin-bottom:24px; }
+  .hero h1 { font-size:1.9rem; margin-bottom:8px; }
+  .hero p { color:#d2eae4; font-size:0.98rem; line-height:1.5; max-width:780px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 10px rgba(15,35,40,0.05); }
+  .card .k { font-size:0.75rem; font-weight:800; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; }
+  .card h2 { font-size:1.18rem; margin:6px 0 8px; color:var(--teal-d); }
+  .card p { font-size:0.87rem; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+  .btn { display:inline-block; text-align:center; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:0.88rem; padding:10px 16px; border-radius:8px; }
+  .btn:hover { background:var(--teal-d); }
+  .files { background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-top:20px; }
+  .files h3 { font-size:1rem; color:var(--teal-d); margin-bottom:10px; }
+  .files ul { padding-left:18px; font-size:0.86rem; line-height:1.8; }
+  .files a { color:#0369a1; text-decoration:none; font-weight:600; }
+  .files a:hover { text-decoration:underline; }
+  footer { margin-top:26px; font-size:0.8rem; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Transição Hídrica — Operação Carro-Pipa (2016–2026)</h1>
+    <p>Portal público do estudo individual de redução de custos orçamentários e dependência estrutural da Operação Carro-Pipa Federal. 100% baseado em dados abertos oficiais (SIOP, ANA/SNIRH, SISAGUA, IBGE, CMAP/MPO e MDS/MIDR).</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <div class="k">Artefato 1 · Slides (5 min)</div>
+        <h2>Apresentação Executiva</h2>
+        <p>7 slides com os 4 itens obrigatórios da Avaliação Final, cronômetro regressivo de 5 minutos e notas de fala integradas (tecla N).</p>
+      </div>
+      <a class="btn" href="apresentacao.html">Abrir Apresentação →</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="k">Artefato 2 · Aplicativo Web</div>
+        <h2>Programa Interativo</h2>
+        <p>Mapa georreferenciado clicável (828 mun.), evolução SIOP (2015–2026), simulador financeiro ao vivo e exportação CSV.</p>
+      </div>
+      <a class="btn" href="programa.html">Abrir Programa Interativo →</a>
+    </div>
+    <div class="card">
+      <div>
+        <div class="k">Artefato 3 · Bases Abertas</div>
+        <h2>Dados em CSV e Excel</h2>
+        <p>Repositório no GitHub com os 6 arquivos CSV auditáveis (UTF-8), plano de intervenção P1–P4 e planilha consolidada XLSX.</p>
+      </div>
+      <a class="btn" href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados" target="_blank">Acessar Dados no GitHub →</a>
+    </div>
+  </div>
+
+  <div class="files">
+    <h3>Download Direto dos Arquivos de Dados (CSV / XLSX) &amp; Tutoriais</h3>
+    <ul>
+      <li><a href="dados/05_plano_intervencao_priorizacao_municipios.csv">05_plano_intervencao_priorizacao_municipios.csv</a> — Priorização P1–P4 dos 828 municípios (CAPEX, OPEX, Payback e Economia em 10 anos)</li>
+      <li><a href="dados/06_resumo_cenarios_intervencao.csv">06_resumo_cenarios_intervencao.csv</a> — Resumo executivo por nível de prioridade</li>
+      <li><a href="dados/01_serie_historica_orcamento_siop_2015_2026.csv">01_serie_historica_orcamento_siop_2015_2026.csv</a> — Série orçamentária oficial SIOP (Ação 22BO / PO 0001)</li>
+      <li><a href="dados/02_resumo_por_uf_georreferenciado.csv">02_resumo_por_uf_georreferenciado.csv</a> — Resumo georreferenciado por Estado (UF)</li>
+      <li><a href="dados/03_municipios_operacao_carro_pipa_georreferenciado.csv">03_municipios_operacao_carro_pipa_georreferenciado.csv</a> — 968 municípios integrados (ANA + SISAGUA + IBGE Censo 2022)</li>
+      <li><a href="dados/04_microdados_sisagua_carro_pipa_2023_2026_georreferenciado.csv">04_microdados_sisagua_carro_pipa_2023_2026_georreferenciado.csv</a> — 1.612 cadastros SISAGUA (2023–2026)</li>
+      <li><a href="dados/operacao_carro_pipa_completo_2016_2026.xlsx">operacao_carro_pipa_completo_2016_2026.xlsx</a> — Planilha Excel completa (5 abas)</li>
+      <li><a href="tutoriais/central_videos_tutoriais_ocp.html">Central de Vídeos-Tutoriais (Preparação da Apresentação, Programa e Dados)</a></li>
+    </ul>
+  </div>
+
+  <footer>Repositório público no GitHub: <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica" target="_blank" style="color:var(--teal)">https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica</a></footer>
+</div>
+</body>
+</html>
