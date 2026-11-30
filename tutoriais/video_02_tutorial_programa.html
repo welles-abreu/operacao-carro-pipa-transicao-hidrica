@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeo-Tutorial 2 — Como Usar e Explicar o Programa Interativo</title>
+<style>
+  :root {
+    --bg: #0c1519;
+    --panel: #122026;
+    --panel-2: #182a32;
+    --border: #25404b;
+    --ink: #ecf5f3;
+    --muted: #98b5b0;
+    --teal: #2ea38c;
+    --teal-dark: #1b695a;
+    --teal-soft: rgba(46, 163, 140, 0.14);
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --good: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+  .topbar {
+    background: #091013;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .topbar-title { display: flex; align-items: center; gap: 10px; }
+  .vid-badge {
+    background: var(--teal); color: #05201a; font-weight: 800; font-size: 0.74rem;
+    padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .topbar h1 { font-size: 1.05rem; font-weight: 700; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel);
+    transition: all 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-color: var(--teal); background: var(--teal-dark); }
+
+  .container { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+
+  /* Cinema Video Stage */
+  .player-shell {
+    background: #060b0d;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 20% 20%, #153139 0%, #0a161b 65%, #071014 100%);
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    padding: 36px 52px 92px;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.99);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+  .scene-kicker {
+    font-size: 0.82rem; font-weight: 800; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scene h2 {
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    font-weight: 800; line-height: 1.15; color: #fff;
+    margin-bottom: 16px; letter-spacing: -0.015em;
+  }
+  .scene-lead { font-size: clamp(0.95rem, 1.3vw, 1.12rem); color: #cde2de; max-width: 880px; margin-bottom: 18px; }
+
+  .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 840px) {
+    .scene { padding: 20px 22px 86px; }
+    .cards-2, .cards-3, .cards-4 { grid-template-columns: 1fr; }
+    .stage-wrap { aspect-ratio: auto; min-height: 460px; }
+  }
+
+  .v-card {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(152, 181, 176, 0.22);
+    border-radius: 12px;
+    padding: 15px 17px;
+    backdrop-filter: blur(4px);
+    animation: popIn 0.5s ease both;
+  }
+  .v-card.accent { border-left: 4px solid var(--teal); background: rgba(46, 163, 140, 0.11); }
+  .v-card.warn   { border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.10); }
+  .v-card.good   { border-left: 4px solid var(--good); background: rgba(74, 222, 128, 0.10); }
+  .v-card.alert  { border-left: 4px solid var(--red); background: rgba(239, 68, 68, 0.10); }
+  .v-card h3 { font-size: 0.94rem; color: #fff; margin-bottom: 5px; font-weight: 700; }
+  .v-card p, .v-card li { font-size: 0.84rem; color: #cfe2de; line-height: 1.45; }
+  .v-card ul { padding-left: 16px; margin-top: 4px; }
+  .v-card li { margin-bottom: 3px; }
+  .big-num { font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; color: #fff; margin: 3px 0; }
+  .analogy {
+    margin-top: 12px; background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #e0f2fe;
+  }
+  .analogy strong { color: #7dd3fc; }
+  .say-box {
+    margin-top: 12px; background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #dcfce7;
+  }
+  .say-box strong { color: #86efac; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Synchronized Subtitles Overlay */
+  .subtitle-bar {
+    position: absolute; left: 28px; right: 28px; bottom: 16px;
+    background: rgba(4, 10, 13, 0.88);
+    border: 1px solid rgba(46, 163, 140, 0.45);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+    color: #f8fafc;
+    text-align: center;
+    line-height: 1.4;
+    z-index: 10;
+    transition: opacity 0.2s;
+  }
+  .subtitle-bar.hidden { opacity: 0; pointer-events: none; }
+
+  /* Speaking wave badge */
+  .voice-wave {
+    position: absolute; top: 18px; right: 22px; z-index: 12;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(6, 14, 18, 0.82); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; color: var(--muted);
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars span { width: 3px; height: 4px; background: var(--teal); border-radius: 2px; transition: height 0.15s; }
+  .voice-wave.speaking .bars span { animation: eq 0.6s infinite ease-in-out alternate; }
+  .voice-wave.speaking .bars span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking .bars span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking .bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes eq { from { height: 3px; } to { height: 12px; } }
+
+  /* Big Start Overlay */
+  .start-overlay {
+    position: absolute; inset: 0; z-index: 20;
+    background: rgba(5, 11, 14, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .start-overlay.hidden { opacity: 0; pointer-events: none; }
+  .play-circle {
+    width: 82px; height: 82px; border-radius: 50%;
+    background: var(--teal); color: #05201a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; box-shadow: 0 0 0 12px rgba(46, 163, 140, 0.22);
+    margin-bottom: 16px; transition: transform 0.15s;
+  }
+  .start-overlay:hover .play-circle { transform: scale(1.07); }
+  .start-overlay h3 { font-size: 1.35rem; color: #fff; margin-bottom: 6px; }
+  .start-overlay p { font-size: 0.9rem; color: var(--muted); max-width: 520px; }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: #0d181d;
+    padding: 12px 18px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .timeline {
+    display: flex; gap: 4px; margin-bottom: 10px;
+  }
+  .seg {
+    flex: 1; height: 7px; background: #213740; border-radius: 99px;
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  .seg .fill {
+    height: 100%; width: 0%; background: var(--teal); transition: width 0.2s linear;
+  }
+  .seg.done .fill { width: 100%; }
+  .ctrl-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button.cbtn {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  button.cbtn:hover { background: var(--teal-dark); border-color: var(--teal); }
+  button.cbtn.primary { background: var(--teal); color: #041d17; border-color: var(--teal); font-weight: 700; }
+  select.csel {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 5px 8px; border-radius: 7px; font-size: 0.78rem; max-width: 210px;
+  }
+  .time-lbl { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+
+  /* Chapters + Study Sheet below player */
+  .below-grid { display: grid; grid-template-columns: 310px 1fr; gap: 18px; margin-top: 20px; }
+  @media (max-width: 900px) { .below-grid { grid-template-columns: 1fr; } }
+  .box-dark {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .box-dark h3 { font-size: 0.96rem; color: #fff; margin-bottom: 10px; }
+  .chap-btn {
+    width: 100%; text-align: left; background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-radius: 8px; padding: 8px 10px;
+    font-size: 0.82rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .chap-btn:hover { background: var(--panel-2); color: #fff; }
+  .chap-btn.active { background: var(--teal-soft); border-color: var(--teal); color: #fff; font-weight: 700; }
+
+  .qa-item {
+    border-bottom: 1px solid var(--border); padding: 10px 0;
+  }
+  .qa-item:last-child { border-bottom: none; }
+  .qa-q { font-size: 0.88rem; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+  .qa-a { font-size: 0.84rem; color: #d5e6e2; }
+
+  code { background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">
+    <span class="vid-badge">Vídeo-Tutorial 2 de 3</span>
+    <h1>Dominando e Demonstrando o Programa Interativo (HTML)</h1>
+  </div>
+  <nav class="nav-links">
+    <a href="central_videos_tutoriais_ocp.html">Central de Vídeos</a>
+    <a href="video_01_tutorial_apresentacao.html" class="">Vídeo 1 · Apresentação</a>
+    <a href="video_02_tutorial_programa.html" class="active">Vídeo 2 · Programa</a>
+    <a href="video_03_tutorial_dados.html" class="">Vídeo 3 · Dados</a>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="player-shell">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="voice-wave" id="voiceWave">
+        <div class="bars"><span></span><span></span><span></span><span></span></div>
+        <span id="voiceStatus">Pronto para narrar</span>
+      </div>
+
+      <div class="scene"><div class="scene-kicker">Cena 1 · Arquitetura Simples do Aplicativo</div>
+<h2>Um painel de decisão completo em um único arquivo HTML — 100% offline</h2>
+<p class="scene-lead">Se o professor pedir "mostra o programa rodando", basta abrir <code>programa_intervencao_ocp.html</code> no Edge ou Chrome. Ele não trava e não depende do Wi-Fi da sala.</p>
+<div class="cards-3">
+  <div class="v-card accent"><h3>Topo (5 KPIs Fixos)</h3><p>Ficam sempre visíveis: R$ 5,97 bi (10a), R$ 693 mi (2026), 828 mun., CAPEX R$ 2,12 bi e Economia +R$ 1,46 bi.</p></div>
+  <div class="v-card good"><h3>5 Abas de Navegação</h3><p>1) Mapa · 2) Orçamento SIOP · 3) Simulador · 4) Base 828 mun. · 5) Metodologia e Fontes.</p></div>
+  <div class="v-card warn"><h3>Tudo Conectado</h3><p>Clicar numa cidade na Tabela (Aba 4) leva você direto para o diagnóstico dela no Mapa (Aba 1)!</p></div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 2 · Aba 1 — Mapa Georreferenciado</div>
+<h2>Clique em qualquer ponto do mapa e veja a receita pronta para aquela cidade</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>O que mostrar no Mapa (Esquerda)</h3>
+    <ul>
+      <li><strong>4 filtros no topo:</strong> Estado (UF), Prioridade (P1–P4), Modo de Cor e Busca por nome.</li>
+      <li><strong>Dica ao vivo:</strong> Mude "Colorir por" para <em>Recorrência SISAGUA (2023–2026)</em> para mostrar em verde quais cidades continuam ativas recentemente!</li>
+      <li><strong>Zoom automático:</strong> Escolha um estado (ex.: <code>BA</code> ou <code>CE</code>) para dar zoom na região.</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Ficha do Município (Direita)</h3>
+    <ul>
+      <li>Código IBGE + Coordenadas Lat/Lon exatas.</li>
+      <li><strong>OM do Exército</strong> responsável (ex.: <code>23º BC</code>, <code>72º BI Mtz</code>).</li>
+      <li>Beneficiários, carros-pipa e gasto OCP estimado.</li>
+      <li><strong>Solução recomendada:</strong> nº exato de cisternas, dessalinizadores, poços, CAPEX e Payback!</li>
+    </ul>
+  </div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 3 · Aba 2 — Orçamento SIOP &amp; Estados</div>
+<h2>Gráfico oficial do orçamento + prova visual do efeito Pareto por Estado</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>Gráfico SIOP (Topo)</h3>
+    <p>Mostra 3 barras por ano: <strong>Dotação Atualizada</strong> (cinza), <strong>Empenhado</strong> (verde) e <strong>Pago</strong> (azul).</p>
+    <p style="margin-top:6px">Passe o mouse em cima de qualquer barra para exibir o valor exato até o real!</p>
+  </div>
+  <div class="v-card good">
+    <h3>Pareto por UF (Parte de Baixo)</h3>
+    <p>Mostra na hora que <strong>BA (25,6%) + CE (25,4%) + PE (17,3%) + PB (11,9%) = 80,2%</strong> dos beneficiários.</p>
+    <p style="margin-top:6px">A tabela ao lado já traduz isso em <strong>cisternas, sistemas, CAPEX e economia em 10 anos por estado</strong>.</p>
+  </div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 4 · Aba 3 — O Simulador Financeiro em Tempo Real</div>
+<h2>Como testar cenários ao vivo e responder "E se a obra ficar mais cara?"</h2>
+<div class="cards-2">
+  <div class="v-card warn">
+    <h3>Os 5 Controles do Simulador</h3>
+    <ul>
+      <li><strong>Escopo:</strong> Teste <em>Onda 1 Rápida (P1 + P4)</em> — payback cai para <strong>4,65 anos</strong>!</li>
+      <li><strong>Base Orçamentária:</strong> Alterne entre 2026 (R$ 693 mi) e Média 10 anos (R$ 597 mi).</li>
+      <li><strong>Redução OCP (%):</strong> De 50% a 85% (padrão 75%).</li>
+      <li><strong>Estresse de CAPEX:</strong> Suba para 115% ou 120% para provar que mesmo com obra mais cara o plano se paga!</li>
+      <li><strong>Horizonte:</strong> Veja de 5 até 15 anos (em 15a economiza <strong>+R$ 3,45 bi</strong>).</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Como ler o Gráfico de Fluxo Acumulado</h3>
+    <p><strong style="color:#f87171">Linha Vermelha Tracejada:</strong> Quanto o governo gasta se não fizer nada (só pagando carro-pipa todo ano).</p>
+    <p style="margin-top:8px"><strong style="color:#4ade80">Linha Verde Contínua:</strong> Começa mais alta no Ano 1 (por causa do CAPEX da obra), mas depois cresce muito devagar.</p>
+    <p style="margin-top:8px"><strong style="color:#38bdf8">Linha Azul Vertical (Payback):</strong> O exato ano em que o plano fica mais barato que continuar como está!</p>
+  </div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 5 · Abas 4 e 5 — Uso Prático e Auditoria</div>
+<h2>Pesquisa rápida, download de CSV filtrado e transparência total das fórmulas</h2>
+<div class="cards-2">
+  <div class="v-card accent">
+    <h3>Aba 4 · Base Completa (828 mun.)</h3>
+    <ul>
+      <li>Busque por cidade (ex.: <em>Araripina</em>) ou OM do Exército (ex.: <em>72º BI Mtz</em>).</li>
+      <li>Filtre apenas cidades <strong>recorrentes no SISAGUA 2023–2026</strong>.</li>
+      <li>Clique em <strong>Exportar Recorte (CSV)</strong> para gerar um arquivo Excel na hora!</li>
+    </ul>
+  </div>
+  <div class="v-card good">
+    <h3>Aba 5 · Metodologia &amp; Fontes</h3>
+    <ul>
+      <li>Links diretos das <strong>6 fontes federais oficiais</strong>.</li>
+      <li>Fórmula aberta do Índice de Prioridade (0–100).</li>
+      <li>Explicação transparente do rateio proporcional do SIOP e do OPEX de manutenção.</li>
+    </ul>
+  </div>
+</div></div>
+<div class="scene"><div class="scene-kicker">Cena 6 · Roteiro de Demonstração ao Vivo (30 segundos)</div>
+<h2>Se pedirem para ver o programa rodando, faça apenas estes 3 cliques</h2>
+<div class="cards-3">
+  <div class="v-card accent"><h3>Clique 1 · Aba 1 (10s)</h3><p>Clique em um município vermelho no mapa (ex.: Quixeramobim-CE) e mostre a ficha completa com batalhão do Exército e obras.</p></div>
+  <div class="v-card good"><h3>Clique 2 · Aba 3 (12s)</h3><p>Mude o escopo para <strong>Onda 1 (P1+P4)</strong> ou arraste o horizonte para <strong>15 anos</strong> — o gráfico recalcula ao vivo!</p></div>
+  <div class="v-card warn"><h3>Clique 3 · Aba 5 (8s)</h3><p>Mostre o painel de <strong>6 fontes públicas oficiais</strong> e as fórmulas abertas — auditabilidade total.</p></div>
+</div>
+<div class="say-box"><strong>Lembrete:</strong> Abra <code>programa_intervencao_ocp.html</code> antes da apresentação começar e deixe pronto em uma segunda aba do navegador!</div></div>
+
+
+      <div class="subtitle-bar" id="subtitleBar">Clique em "Assistir Vídeo-Tutorial" para iniciar a narração em português.</div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="play-circle">▶</div>
+        <h3>Vídeo 2: Guia Completo do Programa Interativo</h3>
+        <p>6 cenas narradas explicando cada uma das 5 abas do aplicativo, como navegar ao vivo na frente da turma e como usar o simulador financeiro.</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="timeline" id="timeline"></div>
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button class="cbtn primary" id="btnPlay">▶ Reproduzir</button>
+          <button class="cbtn" id="btnPrev">⏮ Cena Anterior</button>
+          <button class="cbtn" id="btnNext">⏭ Próxima Cena</button>
+          <button class="cbtn" id="btnReplay">↺ Repetir Cena</button>
+          <span class="time-lbl" id="sceneLbl">Cena 1 / 1</span>
+        </div>
+        <div class="ctrl-right">
+          <select class="csel" id="voiceSel" title="Voz de narração (pt-BR)"></select>
+          <select class="csel" id="rateSel" title="Velocidade">
+            <option value="0.9">0.9x (Devagar)</option>
+            <option value="1.05" selected>1.0x (Normal)</option>
+            <option value="1.2">1.2x (Rápido)</option>
+            <option value="1.35">1.35x (Revisão)</option>
+          </select>
+          <button class="cbtn" id="btnCC">CC: ON</button>
+          <button class="cbtn" id="btnMute">🔊 Som: ON</button>
+          <button class="cbtn" id="btnFS">⛶ Tela Cheia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="below-grid">
+    <div class="box-dark">
+      <h3>Capítulos do Vídeo</h3>
+      <div id="chapterList"></div>
+      <div style="margin-top:12px;font-size:0.76rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+        <strong>Dica:</strong> Para a melhor qualidade de voz neural em português (<em>Francisca</em> ou <em>Antonio</em>), abra este arquivo no <strong>Microsoft Edge</strong>. Atalhos: <code>Espaço</code> (play/pausa), <code>←</code>/<code>→</code> (trocar cena).
+      </div>
+    </div>
+    <div class="box-dark">
+      <h3>Dúvidas Comuns ao Demonstrar o Programa ao Vivo</h3>
+      <div class="qa-item"><div class="qa-q">Pergunta: Esse programa precisa de internet ou banco de dados para rodar?</div><div class="qa-a"><strong>Resposta simples:</strong> Não! Todos os dados (828 municípios, série SIOP 2015–2026 e custos) estão embutidos dentro do próprio arquivo HTML. Funciona 100% offline em qualquer navegador.</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: Como o gestor de um estado específico (ex.: Ceará ou Bahia) usaria o programa?</div><div class="qa-a"><strong>Resposta simples:</strong> Ele entra na Aba 4, filtra o estado desejado e o nível P1 (Crítica) e clica em "Exportar Recorte (CSV)". Em 5 segundos ele tem a lista priorizada de obras do seu estado pronta para o plano de trabalho.</div></div>
+<div class="qa-item"><div class="qa-q">Pergunta: E se os custos das obras subirem 20% por inflação ou frete?</div><div class="qa-a"><strong>Resposta simples:</strong> Podemos testar ao vivo na Aba 3: arrastando o "Fator de Estresse de CAPEX" para 120%, o plano integrado ainda mantém payback próximo de 6,4 anos e continua dando economia líquida positiva em 10 anos!</div></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"title":"O que é o Programa e Por Que Ele Funciona Offline","dur":"0:35","script":"Bem-vindo ao segundo vídeo! Aqui você vai aprender a explicar e demonstrar o programa interativo que o agente construiu: o arquivo programa_intervencao_ocp ponto HTML. O grande diferencial dele é que ele é um aplicativo completo dentro de um único arquivo. Não precisa de internet, não precisa instalar nada e não depende de servidor. Todos os oitocentos e vinte e oito municípios, gráficos e cálculos já estão embutidos lá dentro, organizados em cinco abas no topo da tela."},{"title":"Aba 1 — Mapa Georreferenciado e Inspetor Municipal","dur":"0:40","script":"A Aba 1 é a mais visual e impressiona logo de cara. À esquerda temos um mapa georreferenciado real plotando todas as oitocentas e vinte e oito cidades nas suas latitudes e longitudes exatas. O tamanho da bolinha mostra quantas pessoas são atendidas, e a cor mostra a prioridade: vermelho é P1 Crítica, laranja é P2 Alta, verde-azulado é P3 Média e cinza é P4 Residual. Quando você clica em qualquer bolinha — por exemplo Quixeramobim no Ceará ou Monte Santo na Bahia — o painel da direita abre a ficha completa daquela cidade: qual batalhão do Exército atua lá, quantas cisternas e poços ela precisa e em quantos anos o investimento se paga."},{"title":"Aba 2 — Orçamento SIOP (2015–2026) e Concentração por UF","dur":"0:35","script":"Na Aba 2 você prova o problema com números oficiais do orçamento. O gráfico de barras no topo traz a série exata do SIOP de 2017 a 2026 — e tem um botão para incluir 2015 e 2016 se alguém perguntar sobre antes da criação do PO zero zero zero um. Em cinza aparece o autorizado, em verde o empenhado e em azul o pago. Logo abaixo, o gráfico de barras horizontais mostra a concentração por estado: Bahia, Ceará, Pernambuco e Paraíba no topo, junto com uma tabela mostrando quantas obras e quanta economia cada estado gera."},{"title":"Aba 3 — Propostas de Intervenção \u0026 Simulador ao Vivo","dur":"0:45","script":"A Aba 3 é o ponto alto para uma demonstração ao vivo! No topo ficam os quatro cartões explicando as quatro prioridades, de P1 a P4. Logo abaixo está o Simulador Interativo. Você pode mudar cinco controles na hora: o escopo — por exemplo fazer só a Onda 1 rápida com P1 e P4; a base orçamentária — 2026 ou média de dez anos; a meta de redução do carro-pipa; o estresse de custo de obras, caso fiquem vinte por cento mais caras; e o horizonte de cinco a quinze anos. Assim que você mexe em qualquer controle, o gráfico de duas linhas recalcula na hora onde a linha verde do plano cruza abaixo da linha vermelha do status quo: esse cruzamento é o payback!"},{"title":"Abas 4 e 5 — Base Pesquisável, Exportação CSV e Fontes","dur":"0:35","script":"Por fim, as Abas 4 e 5 garantem transparência e uso prático no dia a dia do órgão. Na Aba 4 você pesquisa qualquer um dos oitocentos e vinte e oito municípios por nome, código IBGE ou batalhão do Exército, ordena clicando no título de qualquer coluna e pode clicar no botão verde Exportar Recorte em CSV — que baixa uma planilha já filtrada direto no computador! E na Aba 5 ficam listadas todas as seis fontes oficiais com links clicáveis e todas as fórmulas do modelo, para que qualquer auditor consiga conferir a conta."},{"title":"Roteiro de Demonstração Relâmpago (30 Segundos)","dur":"0:30","script":"Se sobrar tempo ou alguém pedir para ver o programa ao vivo depois dos cinco minutos, faça um tour relâmpago de trinta segundos em apenas três cliques: clique um, mostre o Mapa na Aba 1 e clique numa bolinha vermelha para abrir a ficha da cidade; clique dois, abra a Aba 3 e mova o controle de horizonte de dez para quinze anos mostrando a economia pular para três vírgula quatro bilhões; clique três, abra a Aba 5 mostrando que tudo tem fonte oficial. Simples, direto e impressionante!"}];
+const sceneEls = Array.from(document.querySelectorAll('.scene'));
+const timeline = document.getElementById('timeline');
+const chapterList = document.getElementById('chapterList');
+const subtitleBar = document.getElementById('subtitleBar');
+const startOverlay = document.getElementById('startOverlay');
+const voiceWave = document.getElementById('voiceWave');
+const voiceStatus = document.getElementById('voiceStatus');
+const btnPlay = document.getElementById('btnPlay');
+const sceneLbl = document.getElementById('sceneLbl');
+const voiceSel = document.getElementById('voiceSel');
+const rateSel = document.getElementById('rateSel');
+
+let idx = 0, playing = false, muted = false, ccOn = true;
+let fallbackTimer = null, progressTimer = null, sceneStartTs = 0, sceneEstMs = 15000;
+let availableVoices = [];
+
+// Build timeline segments & chapters
+SCENES.forEach((s, i) => {
+  const seg = document.createElement('div');
+  seg.className = 'seg';
+  seg.innerHTML = '<div class="fill"></div>';
+  seg.title = `${i+1}. ${s.title}`;
+  seg.addEventListener('click', () => jumpTo(i, true));
+  timeline.appendChild(seg);
+
+  const cb = document.createElement('button');
+  cb.className = 'chap-btn';
+  cb.innerHTML = `<span>${i+1}. ${s.title}</span><span style="font-size:0.72rem;opacity:0.75">${s.dur}</span>`;
+  cb.addEventListener('click', () => jumpTo(i, true));
+  chapterList.appendChild(cb);
+});
+const segEls = Array.from(document.querySelectorAll('.seg'));
+const chapEls = Array.from(document.querySelectorAll('.chap-btn'));
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) {
+    voiceSel.innerHTML = '<option value="">Sem voz (modo legendas)</option>';
+    return;
+  }
+  const all = window.speechSynthesis.getVoices();
+  const pt = all.filter(v => (v.lang || '').toLowerCase().startsWith('pt'));
+  availableVoices = pt.length ? pt : all;
+  voiceSel.innerHTML = '';
+  if (!availableVoices.length) {
+    voiceSel.innerHTML = '<option value="">Voz padrão do navegador</option>';
+    return;
+  }
+  // Prioritize Brazilian neural voices
+  availableVoices.sort((a, b) => {
+    const score = v => {
+      const n = (v.name || '').toLowerCase();
+      const l = (v.lang || '').toLowerCase();
+      let s = l === 'pt-br' ? 10 : 0;
+      if (n.includes('francisca') || n.includes('antonio') || n.includes('natural') || n.includes('neural')) s += 20;
+      if (n.includes('google') || n.includes('maria') || n.includes('daniel')) s += 5;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+  availableVoices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${v.name} (${v.lang})`;
+    voiceSel.appendChild(o);
+  });
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function stopAudioAndTimers() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  voiceWave.classList.remove('speaking');
+}
+
+function updateUI() {
+  sceneEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  chapEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+  segEls.forEach((el, i) => {
+    el.classList.toggle('done', i < idx);
+    if (i > idx) el.querySelector('.fill').style.width = '0%';
+    if (i < idx) el.querySelector('.fill').style.width = '100%';
+  });
+  sceneLbl.textContent = `Cena ${idx + 1} / ${SCENES.length}`;
+  subtitleBar.textContent = SCENES[idx].script;
+  btnPlay.textContent = playing ? '⏸ Pausar' : '▶ Reproduzir';
+}
+
+function startProgressTicker(estMs) {
+  sceneStartTs = Date.now();
+  sceneEstMs = estMs;
+  const fill = segEls[idx].querySelector('.fill');
+  fill.style.width = '0%';
+  progressTimer = setInterval(() => {
+    const pct = Math.min(98, ((Date.now() - sceneStartTs) / sceneEstMs) * 100);
+    fill.style.width = pct.toFixed(1) + '%';
+  }, 150);
+}
+
+function speakCurrentScene() {
+  stopAudioAndTimers();
+  updateUI();
+  if (!playing) { voiceStatus.textContent = 'Pausado'; return; }
+
+  const text = SCENES[idx].script;
+  const rate = parseFloat(rateSel.value) || 1.05;
+  const words = text.split(/\s+/).length;
+  const estMs = Math.max(5000, Math.round((words / (2.5 * rate)) * 1000));
+  startProgressTicker(estMs);
+
+  const advance = () => {
+    if (!playing) return;
+    segEls[idx].querySelector('.fill').style.width = '100%';
+    if (idx < SCENES.length - 1) {
+      idx++;
+      speakCurrentScene();
+    } else {
+      playing = false;
+      stopAudioAndTimers();
+      voiceStatus.textContent = 'Tutorial concluído ✓';
+      btnPlay.textContent = '↺ Assistir de novo';
+    }
+  };
+
+  if (muted || !('speechSynthesis' in window)) {
+    voiceStatus.textContent = muted ? 'Sem som (legendas)' : 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+    return;
+  }
+
+  try {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'pt-BR';
+    utt.rate = rate;
+    const vi = parseInt(voiceSel.value, 10);
+    if (!isNaN(vi) && availableVoices[vi]) utt.voice = availableVoices[vi];
+    utt.onstart = () => {
+      voiceWave.classList.add('speaking');
+      voiceStatus.textContent = 'Narrando (pt-BR)...';
+    };
+    utt.onend = () => {
+      voiceWave.classList.remove('speaking');
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      setTimeout(advance, 550);
+    };
+    utt.onerror = () => {
+      voiceWave.classList.remove('speaking');
+      voiceStatus.textContent = 'Modo legendas';
+    };
+    window.speechSynthesis.speak(utt);
+    // Safety fallback timer in case browser blocks speech without firing onend
+    fallbackTimer = setTimeout(() => {
+      if (playing && !window.speechSynthesis.speaking) advance();
+    }, estMs + 5000);
+  } catch (e) {
+    voiceStatus.textContent = 'Modo legendas';
+    fallbackTimer = setTimeout(advance, estMs);
+  }
+}
+
+function jumpTo(newIdx, autoPlay) {
+  startOverlay.classList.add('hidden');
+  idx = Math.max(0, Math.min(SCENES.length - 1, newIdx));
+  if (autoPlay !== undefined) playing = autoPlay;
+  speakCurrentScene();
+}
+
+startOverlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  playing = true;
+  speakCurrentScene();
+});
+
+btnPlay.addEventListener('click', () => {
+  startOverlay.classList.add('hidden');
+  if (!playing && idx === SCENES.length - 1 && segEls[idx].querySelector('.fill').style.width === '100%') {
+    idx = 0;
+  }
+  playing = !playing;
+  speakCurrentScene();
+});
+document.getElementById('btnPrev').addEventListener('click', () => jumpTo(idx - 1, playing));
+document.getElementById('btnNext').addEventListener('click', () => jumpTo(idx + 1, playing));
+document.getElementById('btnReplay').addEventListener('click', () => jumpTo(idx, true));
+document.getElementById('btnCC').addEventListener('click', e => {
+  ccOn = !ccOn;
+  subtitleBar.classList.toggle('hidden', !ccOn);
+  e.target.textContent = ccOn ? 'CC: ON' : 'CC: OFF';
+});
+document.getElementById('btnMute').addEventListener('click', e => {
+  muted = !muted;
+  e.target.textContent = muted ? '🔇 Som: OFF' : '🔊 Som: ON';
+  if (playing) speakCurrentScene();
+});
+document.getElementById('btnFS').addEventListener('click', () => {
+  const el = document.getElementById('stageWrap');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+rateSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+voiceSel.addEventListener('change', () => { if (playing) speakCurrentScene(); });
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); btnPlay.click(); }
+  else if (e.key === 'ArrowRight') jumpTo(idx + 1, playing);
+  else if (e.key === 'ArrowLeft') jumpTo(idx - 1, playing);
+});
+
+updateUI();
+</script>
+</body>
+</html>
