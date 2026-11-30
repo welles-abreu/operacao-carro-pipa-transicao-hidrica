@@ -35,6 +35,7 @@ Qualquer agente que atue neste repositório **deve** seguir estas regras:
 ├── index.html                 # Portal inicial (GitHub Pages)
 ├── apresentacao.html          # Apresentação executiva de 5 min (7 slides, cronômetro e notas [N])
 ├── programa.html              # Aplicativo interativo (mapa 828 mun., SIOP, simulador e exportação CSV)
+├── infografico.html           # Infográfico visual com setas: fluxo, checagens, seguranças e quadro da IA
 ├── dados/
 │   ├── 01_serie_historica_orcamento_siop_2015_2026.csv
 │   ├── 02_resumo_por_uf_georreferenciado.csv
