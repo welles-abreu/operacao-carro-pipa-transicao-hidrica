@@ -33,9 +33,9 @@ Qualquer agente que atue neste repositório **deve** seguir estas regras:
 ├── README.md                  # Documentação principal e links públicos
 ├── agentes.md                 # Este guia para agentes de IA
 ├── index.html                 # Portal inicial (GitHub Pages)
-├── apresentacao.html          # Apresentação executiva de 5 min (7 slides, cronômetro e notas [N])
+├── apresentacao.html          # Apresentação executiva de 5 min (8 slides com glossário, cronômetro e notas [N])
 ├── programa.html              # Aplicativo interativo (mapa 828 mun., SIOP, simulador e exportação CSV)
-├── relatorio_executivo_midr.html # Relatório executivo completo ao Secretário Executivo do MIDR (5W2H + 2027–2036)
+├── relatorio_executivo_midr.html # Relatório executivo completo ao Secretário Executivo do MIDR (5W2H + 2027–2036 + Cronograma 828 mun.)
 ├── infografico.html           # Infográfico visual com setas: fluxo, checagens, seguranças e quadro da IA
 ├── dados/
 │   ├── 01_serie_historica_orcamento_siop_2015_2026.csv
@@ -44,6 +44,7 @@ Qualquer agente que atue neste repositório **deve** seguir estas regras:
 │   ├── 04_microdados_sisagua_carro_pipa_2023_2026_georreferenciado.csv
 │   ├── 05_plano_intervencao_priorizacao_municipios.csv
 │   ├── 06_resumo_cenarios_intervencao.csv
+│   ├── 07_cronograma_obras_por_municipio_2027_2030.csv
 │   └── operacao_carro_pipa_completo_2016_2026.xlsx
 └── tutoriais/
     ├── central_videos_tutoriais_ocp.html
