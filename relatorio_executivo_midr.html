@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Executivo ao Secretário Executivo do MIDR — Transição Hídrica da Operação Carro-Pipa (2016–2036)</title>
+<style>
+  :root {
+    --bg: #f1f5f4;
+    --paper: #ffffff;
+    --ink: #14222a;
+    --muted: #4f636e;
+    --teal: #1b544b;
+    --teal-d: #103630;
+    --teal-s: #e8f2ef;
+    --border: #cfe0db;
+    --red: #b91c1c;
+    --good: #15803d;
+    --amber: #b45309;
+    --blue: #0369a1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 24px 16px 60px;
+  }
+  .doc {
+    max-width: 1160px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 42px rgba(14, 34, 40, 0.08);
+    overflow: hidden;
+  }
+
+  /* Ministerial Header */
+  .gov-header {
+    background: linear-gradient(125deg, var(--teal-d) 0%, var(--teal) 70%, #267063 100%);
+    color: #fff;
+    padding: 34px 44px 30px;
+    border-bottom: 4px solid #d4af37;
+  }
+  .gov-kicker {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #c8e5de; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .gov-header h1 {
+    font-size: 1.95rem; font-weight: 800; line-height: 1.16; margin-top: 10px; letter-spacing: -0.015em;
+  }
+  .gov-header .sub {
+    font-size: 0.98rem; color: #d7eee8; margin-top: 8px; max-width: 900px;
+  }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.22);
+    font-size: 0.8rem;
+  }
+  .meta-item span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a8d4ca; font-weight: 700; }
+  .meta-item strong { color: #fff; font-weight: 700; }
+
+  /* Sticky Quick Nav */
+  .toc-bar {
+    background: #f6faf9; border-bottom: 1px solid var(--border);
+    padding: 11px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 30;
+  }
+  .toc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc-links a {
+    font-size: 0.78rem; font-weight: 700; color: var(--teal-d); text-decoration: none;
+    background: #fff; border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px;
+  }
+  .toc-links a:hover { background: var(--teal-s); border-color: var(--teal); }
+  .toc-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    background: var(--teal); color: #fff; border: none; border-radius: 7px;
+    padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: var(--teal-d); }
+  .btn.sec { background: #fff; color: var(--teal-d); border: 1px solid var(--border); }
+  .btn.sec:hover { background: var(--teal-s); }
+
+  .body { padding: 32px 44px 42px; }
+  section.sec { margin-bottom: 34px; scroll-margin-top: 64px; }
+  h2.sec-title {
+    font-size: 1.32rem; color: var(--teal-d); font-weight: 800;
+    padding-bottom: 7px; border-bottom: 2px solid var(--teal); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-num {
+    background: var(--teal); color: #fff; font-size: 0.82rem; font-weight: 800;
+    padding: 2px 9px; border-radius: 6px;
+  }
+  h3.sub-title { font-size: 1rem; color: var(--ink); font-weight: 700; margin: 16px 0 8px; }
+  p { font-size: 0.9rem; color: #24353f; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 14px 0 16px; }
+  .kpi {
+    background: #fcfefe; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi.red { border-top-color: var(--red); }
+  .kpi.good { border-top-color: var(--good); }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi .k { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; }
+  .kpi .v { font-size: 1.48rem; font-weight: 800; color: var(--ink); margin: 3px 0; }
+  .kpi .s { font-size: 0.75rem; color: var(--muted); }
+
+  .callout {
+    background: var(--teal-s); border: 1px solid var(--border); border-left: 5px solid var(--teal);
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0; font-size: 0.88rem;
+  }
+  .callout.good { background: #f1fbf4; border-color: #b7ebca; border-left-color: var(--good); }
+  .callout.warn { background: #fffbeb; border-color: #fde68a; border-left-color: var(--amber); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.79rem; background: #fff; }
+  thead th {
+    background: var(--teal-d); color: #fff; padding: 8px 9px; text-align: left; font-weight: 600; white-space: nowrap;
+  }
+  tbody td { padding: 6px 9px; border-bottom: 1px solid #e6efec; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #fafcfb; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.good { color: var(--good); font-weight: 700; }
+  td.red  { color: var(--red); font-weight: 700; }
+  tr.total-row td { background: var(--teal-s) !important; border-top: 2px solid var(--teal); font-weight: 700; }
+
+  .tag-sim { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+  .tag-nao { background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+
+  .chart-card {
+    background: #fcfefe; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0;
+  }
+  .chart-card .cap { font-size: 0.74rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) {
+    .gov-header, .toc-bar, .body { padding-left: 18px; padding-right: 18px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .action-card {
+    border: 1px solid var(--border); border-left: 5px solid var(--teal); border-radius: 10px;
+    padding: 13px 16px; background: #fff; margin-bottom: 10px;
+  }
+  .action-card h4 { font-size: 0.92rem; color: var(--teal-d); margin-bottom: 4px; }
+  .action-card p { font-size: 0.83rem; margin-bottom: 0; color: #31444e; }
+
+  .foot {
+    background: #f4f8f7; border-top: 1px solid var(--border);
+    padding: 16px 44px; font-size: 0.78rem; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .foot a { color: var(--teal-d); font-weight: 700; text-decoration: none; }
+  code { background: #ebf2f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .doc { box-shadow: none; border: none; border-radius: 0; }
+    .toc-bar { display: none !important; }
+    section.sec { page-break-inside: avoid; }
+    .table-wrap { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- CABEÇALHO MINISTERIAL -->
+  <header class="gov-header">
+    <div class="gov-kicker">
+      <span>Nota Técnica / Relatório Executivo para Decisão Governamental</span>
+      <span>100% Dados Públicos Oficiais · Zero Dados Pessoais</span>
+    </div>
+    <h1>Plano Estratégico de Transição Hídrica da Operação Carro-Pipa (2027–2036)</h1>
+    <p class="sub">Subsídios técnicos, diagnósticos georreferenciados (2015–2026), matriz completa de intervenções (5W2H) e projeção fiscal plurianual para redução sustentável de custos orçamentários e dependência emergencial no Semiárido brasileiro.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Destinatário</span><strong>Secretário Executivo do MIDR</strong></div>
+      <div class="meta-item"><span>Órgãos Envolvidos na Governança</span><strong>MIDR · MDS · MD/Exército · MPO · Casa Civil</strong></div>
+      <div class="meta-item"><span>Base de Referência</span><strong>SIOP 2015–2026* · ANA · SISAGUA · IBGE 2022</strong></div>
+      <div class="meta-item"><span>Data de Elaboração</span><strong>30 de novembro de 2026</strong></div>
+    </div>
+  </header>
+
+  <!-- BARRA DE NAVEGAÇÃO -->
+  <nav class="toc-bar">
+    <div class="toc-links">
+      <a href="#sec-resumo">Sumário Executivo</a>
+      <a href="#sec-diagnostico">1. Diagnóstico (SIOP/CMAP)</a>
+      <a href="#sec-territorio">2. Território &amp; Ranking</a>
+      <a href="#sec-5w2h">3. Plano 5W2H (Quem/O quê/Quando)</a>
+      <a href="#sec-comparativo">4. Comparativo 2027–2036</a>
+      <a href="#sec-encaminhamentos">5. Encaminhamentos (90 dias)</a>
+      <a href="#sec-fontes">6. Fontes &amp; Governança</a>
+    </div>
+    <div class="toc-actions">
+      <a class="btn sec" href="apresentacao.html">Slides (5 min)</a>
+      <a class="btn sec" href="programa.html">Programa Interativo</a>
+      <a class="btn sec" href="infografico.html">Infográfico</a>
+      <button class="btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+  </nav>
+
+  <div class="body">
+
+    <!-- SUMÁRIO EXECUTIVO -->
+    <section class="sec" id="sec-resumo">
+      <h2 class="sec-title"><span class="sec-num">0</span> Sumário Executivo para Tomada de Decisão</h2>
+      <p><strong>Objeto:</strong> A Operação Carro-Pipa Federal (OCP), instituída em 2012 como resposta emergencial a secas e estiagens, consolidou-se na última década como uma <strong>despesa estrutural recorrente</strong>. Entre 2017 e 2026* (até novembro), o Plano Orçamentário exclusivo da operação (<strong>Ação 22BO / PO 0001</strong>) acumulou <strong>R$ 5,97 bilhões empenhados</strong>, atingindo <strong>R$ 693,2 milhões em 2026*</strong> (+27,8% sobre 2023) com taxa média de empenho de <strong>97,3%</strong> da dotação atualizada.</p>
+      <p><strong>Proposta:</strong> Em consonância com as recomendações do <strong>Conselho de Monitoramento e Avaliação de Políticas Públicas (CMAP/MPO, Ciclo 2023)</strong> — que comprovou que <strong>57%</strong> dos municípios atendidos dependem da OCP por mais de 70% do tempo e que soluções permanentes são financeiramente superiores ao frete contínuo —, este relatório propõe uma <strong>Transição Hídrica Escalonada em 4 anos (2027–2030)</strong>, concentrando investimentos permanentes nos <strong>472 municípios crônicos (P1 a P3)</strong> e mantendo a OCP estritamente sazonal com telemetria satelital nos <strong>356 municípios residuais (P4)</strong>, além de preservar 25%–30% de reserva emergencial para secas plurianuais extremas.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi red"><div class="k">Status Quo (10 Anos · 2027–36)</div><div class="v">R$ 6,93 bi</div><div class="s">Mantendo R$ 693,2 mi/ano sem obras</div></div>
+        <div class="kpi blue"><div class="k">CAPEX Escalonado (2027–30)</div><div class="v">R$ 2,12 bi</div><div class="s">234,5 mil cisternas · 850 PAD · 1.218 poços</div></div>
+        <div class="kpi good"><div class="k">Economia Líquida em Regime Pleno</div><div class="v">R$ 397,3 mi/ano</div><div class="s">-57,3%/ano já descontando OPEX (R$ 55,3 mi)</div></div>
+        <div class="kpi"><div class="k">Payback Técnico / Escalonado</div><div class="v">5,33 anos</div><div class="s">Saldo acumulado positivo já em 2033</div></div>
+        <div class="kpi good"><div class="k">Economia Líquida Acumulada</div><div class="v">+R$ 998,2 mi</div><div class="s">Em 10 anos (2036) · Em 15a (2041): +R$ 2,98 bi</div></div>
+      </div>
+
+      <div class="callout good">
+        <strong>Decisão Governamental Recomendada ao Secretário Executivo do MIDR:</strong> Instituir Grupo de Trabalho Interministerial (<strong>MIDR, MDS, Ministério da Defesa/Exército, MPO e Casa Civil</strong>) para vincular metas físicas do <em>Novo PAC</em>, <em>Programa Cisternas</em> e <em>Programa Água Doce</em> aos <strong>472 municípios prioritários</strong> ranqueados neste documento, iniciando imediatamente em 2027 a <strong>Onda 0 (telemetria P4 — retorno em &lt;2 meses)</strong> e a <strong>Onda 1 (120 municípios P1 Crítica)</strong>.
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: DIAGNÓSTICO ORÇAMENTÁRIO -->
+    <section class="sec" id="sec-diagnostico">
+      <h2 class="sec-title"><span class="sec-num">1</span> Diagnóstico Histórico, Orçamentário e de Auditoria (2015–2026*)</h2>
+      <p>Os dados extraídos diretamente da base oficial do <strong>SIOP/MPO (endpoint SPARQL)</strong> demonstram rigidez orçamentária elevada. Embora a Lei Orçamentária Anual (LOA) frequentemente aprove dotações iniciais inferiores à necessidade real, créditos suplementares e extraordinários recompõem o orçamento todos os anos para evitar desabastecimento, fazendo o empenhado anual oscilar entre R$ 512 milhões e R$ 697 milhões no período 2017–2026*.</p>
+
+      <div class="chart-card">
+        <h3 class="sub-title" style="margin-top:0">Evolução Orçamentária Oficial — SIOP / Ação 22BO · PO 0001 (2017–2026*)</h3>
+        <svg viewBox="0 0 860 250" style="width:100%;height:auto"><line x1="62" y1="212" x2="842" y2="212" stroke="#e2ece9"/><text x="54" y="216" text-anchor="end" font-size="11" fill="#50646e">R$ 0M</text><line x1="62" y1="167.2" x2="842" y2="167.2" stroke="#e2ece9"/><text x="54" y="171.2" text-anchor="end" font-size="11" fill="#50646e">R$ 200M</text><line x1="62" y1="122.5" x2="842" y2="122.5" stroke="#e2ece9"/><text x="54" y="126.5" text-anchor="end" font-size="11" fill="#50646e">R$ 400M</text><line x1="62" y1="77.7" x2="842" y2="77.7" stroke="#e2ece9"/><text x="54" y="81.7" text-anchor="end" font-size="11" fill="#50646e">R$ 600M</text><line x1="62" y1="33" x2="842" y2="33" stroke="#e2ece9"/><text x="54" y="37" text-anchor="end" font-size="11" fill="#50646e">R$ 800M</text><rect x="71.4" y="78.9" width="19.5" height="133.1" fill="#cbd5e1" rx="2"/><rect x="92.9" y="81.4" width="19.5" height="130.6" fill="#1f5c52" rx="2"/><rect x="114.4" y="111.8" width="19.5" height="100.2" fill="#38bdf8" rx="2"/><text x="100.6" y="76.4" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">584M</text><text x="100.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2017</text><rect x="149.4" y="54.8" width="19.5" height="157.2" fill="#cbd5e1" rx="2"/><rect x="170.9" y="55.9" width="19.5" height="156.1" fill="#1f5c52" rx="2"/><rect x="192.4" y="79.1" width="19.5" height="132.9" fill="#38bdf8" rx="2"/><text x="178.6" y="50.9" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">697M</text><text x="178.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2018</text><rect x="227.4" y="68" width="19.5" height="144" fill="#cbd5e1" rx="2"/><rect x="248.9" y="71.2" width="19.5" height="140.8" fill="#1f5c52" rx="2"/><rect x="270.4" y="91" width="19.5" height="121" fill="#38bdf8" rx="2"/><text x="256.6" y="66.2" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">629M</text><text x="256.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2019</text><rect x="305.4" y="91.3" width="19.5" height="120.7" fill="#cbd5e1" rx="2"/><rect x="326.9" y="91.9" width="19.5" height="120.1" fill="#1f5c52" rx="2"/><rect x="348.4" y="109" width="19.5" height="103" fill="#38bdf8" rx="2"/><text x="334.6" y="86.9" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">537M</text><text x="334.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2020</text><rect x="383.4" y="82.7" width="19.5" height="129.3" fill="#cbd5e1" rx="2"/><rect x="404.9" y="89.9" width="19.5" height="122.1" fill="#1f5c52" rx="2"/><rect x="426.4" y="117.7" width="19.5" height="94.3" fill="#38bdf8" rx="2"/><text x="412.6" y="84.9" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">545M</text><text x="412.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2021</text><rect x="461.4" y="96.8" width="19.5" height="115.2" fill="#cbd5e1" rx="2"/><rect x="482.9" y="97.3" width="19.5" height="114.7" fill="#1f5c52" rx="2"/><rect x="504.4" y="115.8" width="19.5" height="96.2" fill="#38bdf8" rx="2"/><text x="490.6" y="92.3" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">513M</text><text x="490.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2022</text><rect x="539.4" y="90.5" width="19.5" height="121.5" fill="#cbd5e1" rx="2"/><rect x="560.9" y="90.6" width="19.5" height="121.4" fill="#1f5c52" rx="2"/><rect x="582.4" y="114.8" width="19.5" height="97.2" fill="#38bdf8" rx="2"/><text x="568.6" y="85.6" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">542M</text><text x="568.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2023</text><rect x="617.4" y="67.9" width="19.5" height="144.1" fill="#cbd5e1" rx="2"/><rect x="638.9" y="71.8" width="19.5" height="140.2" fill="#1f5c52" rx="2"/><rect x="660.4" y="100.7" width="19.5" height="111.3" fill="#38bdf8" rx="2"/><text x="646.6" y="66.8" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">626M</text><text x="646.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2024</text><rect x="695.4" y="75.1" width="19.5" height="136.9" fill="#cbd5e1" rx="2"/><rect x="716.9" y="76.1" width="19.5" height="135.9" fill="#1f5c52" rx="2"/><rect x="738.4" y="101.5" width="19.5" height="110.5" fill="#38bdf8" rx="2"/><text x="724.6" y="71.1" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5c52">607M</text><text x="724.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c52">2025</text><rect x="773.4" y="39.1" width="19.5" height="172.9" fill="#cbd5e1" rx="2"/><rect x="794.9" y="56.9" width="19.5" height="155.1" fill="#b91c1c" rx="2"/><rect x="816.4" y="94" width="19.5" height="118" fill="#38bdf8" rx="2"/><text x="802.6" y="51.9" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">693M</text><text x="802.6" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">2026*</text><rect x="62" y="239" width="11" height="8" fill="#cbd5e1"/><text x="77" y="246" font-size="10.5" fill="#50646e">Dotação Atualizada</text><rect x="207" y="239" width="11" height="8" fill="#1f5c52"/><text x="222" y="246" font-size="10.5" fill="#50646e">Empenhado PO 0001 (vermelho = 2026* até nov/26)</text><rect x="502" y="239" width="11" height="8" fill="#38bdf8"/><text x="517" y="246" font-size="10.5" fill="#50646e">Pago</text></svg>
+        <div class="cap">*Dados de 2026 referentes ao acumulado até novembro de 2026 (SIOP/MPO — PO 0001: Operação Carro-Pipa para distribuição emergencial de água potável no Semiárido pelo Exército Brasileiro).</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Escopo Orçamentário (Ação 22BO)</th>
+              <th class="num">Dotação Inicial</th>
+              <th class="num">Dotação Atualizada</th>
+              <th class="num">Empenhado</th>
+              <th class="num">Liquidado</th>
+              <th class="num">Pago</th>
+              <th class="num">% Emp.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="color:#64748b"><td><strong>2015</strong></td><td>Ação 22BO (inclui OCP + resposta a desastres)</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 1.606,5 mi</td><td class="num"><strong>R$ 1.358,3 mi</strong></td><td class="num">R$ 1.011,1 mi</td><td class="num">R$ 974,5 mi</td><td class="num">84,55%</td></tr>
+<tr style="color:#64748b"><td><strong>2016</strong></td><td>Ação 22BO (inclui OCP + resposta a desastres)</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 1.408,0 mi</td><td class="num"><strong>R$ 1.301,3 mi</strong></td><td class="num">R$ 901,4 mi</td><td class="num">R$ 887,9 mi</td><td class="num">92,42%</td></tr>
+<tr><td><strong>2017</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 594,5 mi</td><td class="num"><strong>R$ 583,5 mi</strong></td><td class="num">R$ 454,7 mi</td><td class="num">R$ 447,6 mi</td><td class="num">98,16%</td></tr>
+<tr><td><strong>2018</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 122,0 mi</td><td class="num">R$ 702,2 mi</td><td class="num"><strong>R$ 697,3 mi</strong></td><td class="num">R$ 601,8 mi</td><td class="num">R$ 593,9 mi</td><td class="num">99,31%</td></tr>
+<tr><td><strong>2019</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 680,0 mi</td><td class="num">R$ 643,3 mi</td><td class="num"><strong>R$ 629,3 mi</strong></td><td class="num">R$ 544,7 mi</td><td class="num">R$ 540,5 mi</td><td class="num">97,82%</td></tr>
+<tr><td><strong>2020</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 539,2 mi</td><td class="num"><strong>R$ 536,8 mi</strong></td><td class="num">R$ 469,3 mi</td><td class="num">R$ 460,2 mi</td><td class="num">99,56%</td></tr>
+<tr><td><strong>2021</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 494,6 mi</td><td class="num">R$ 577,7 mi</td><td class="num"><strong>R$ 545,5 mi</strong></td><td class="num">R$ 427,1 mi</td><td class="num">R$ 421,5 mi</td><td class="num">94,43%</td></tr>
+<tr><td><strong>2022</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 282,0 mi</td><td class="num">R$ 514,6 mi</td><td class="num"><strong>R$ 512,6 mi</strong></td><td class="num">R$ 433,7 mi</td><td class="num">R$ 429,8 mi</td><td class="num">99,62%</td></tr>
+<tr><td><strong>2023</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 461,1 mi</td><td class="num">R$ 542,7 mi</td><td class="num"><strong>R$ 542,5 mi</strong></td><td class="num">R$ 437,2 mi</td><td class="num">R$ 434,2 mi</td><td class="num">99,96%</td></tr>
+<tr><td><strong>2024</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 598,6 mi</td><td class="num">R$ 644,0 mi</td><td class="num"><strong>R$ 626,5 mi</strong></td><td class="num">R$ 501,3 mi</td><td class="num">R$ 497,5 mi</td><td class="num">97,28%</td></tr>
+<tr><td><strong>2025</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 353,7 mi</td><td class="num">R$ 611,6 mi</td><td class="num"><strong>R$ 607,3 mi</strong></td><td class="num">R$ 520,9 mi</td><td class="num">R$ 493,6 mi</td><td class="num">99,29%</td></tr>
+<tr style="background:#fff5f5"><td><strong>2026*</strong></td><td>Exclusivo Operação Carro-Pipa (PO 0001)</td><td class="num">R$ 557,3 mi</td><td class="num">R$ 772,5 mi</td><td class="num"><strong>R$ 693,2 mi</strong></td><td class="num">R$ 548,5 mi</td><td class="num">R$ 527,4 mi</td><td class="num">89,73%</td></tr>
+
+            <tr class="total-row">
+              <td colspan="2"><strong>TOTAL EXCLUSIVO PO 0001 (2017–2026* · 10 ANOS)</strong></td>
+              <td class="num">R$ 3.549,4 mi</td>
+              <td class="num">R$ 6.142,2 mi</td>
+              <td class="num"><strong>R$ 5.974,5 mi</strong></td>
+              <td class="num">R$ 4.939,4 mi</td>
+              <td class="num">R$ 4.846,1 mi</td>
+              <td class="num">97,27%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Convergência com a Avaliação Oficial do CMAP/MPO (2023):</strong> (i) <strong>57%</strong> dos municípios atendidos entre 2012 e 2022 permaneceram na OCP por mais de 70% do tempo; (ii) simulações econômicas demonstram que cisternas e infraestruturas hídricas perenes superam financeiramente o transporte rodoviário contínuo na grande maioria dos cenários; (iii) a OCP só é mais vantajosa em cenários de <strong>curta duração sazonal e frete baixo</strong> — exatamente o recorte preservado no nosso Nível <strong>P4</strong>.
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: DIAGNÓSTICO TERRITORIAL E RANKING -->
+    <section class="sec" id="sec-territorio">
+      <h2 class="sec-title"><span class="sec-num">2</span> Diagnóstico Territorial, Índice Objetivo (0–100) e Priorização</h2>
+      <p>Para superar a fragmentação de dados entre órgãos federais, o estudo integrou 4 bases oficiais pela chave única <code>Codigo_IBGE_7</code>: <strong>ANA/SNIRH</strong> (828 municípios da OCP Federal, 3,73 milhões de beneficiários no pico de seca, 6.871 carros-pipa e 25 Organizações Militares do Exército), <strong>SISAGUA/MS</strong> (1.612 cadastros recentes 2023–2026 com filtro auditado de 31 outliers), <strong>IBGE Censo 2022</strong> e <strong>SIOP 2026*</strong>. O cruzamento revelou forte <strong>concentração de Pareto</strong>: apenas 4 estados — <strong>Bahia (25,6%), Ceará (25,4%), Pernambuco (17,3%) e Paraíba (11,9%)</strong> — concentram <strong>80,2% dos beneficiários</strong> e <strong>78,8% da frota</strong>.</p>
+
+      <div class="callout">
+        <strong>Metodologia do Índice Objetivo de Prioridade (0–100):</strong> Cada um dos 828 municípios recebeu nota técnica auditável sem critério subjetivo: <code>40% × ln(1+Beneficiários)/ln(1+Máx) + 30% × min(%Pop_Atendida,100)/100 + 20% × ln(1+Carros)/ln(1+Máx) + 10% × Ativo_SISAGUA(23–26)</code>. O uso de <strong>escala logarítmica</strong> impede que grandes municípios mascarem cidades pequenas com altíssima dependência rural. A ordenação de <code>#1</code> a <code>#828</code> define automaticamente: <strong>P1 Crítica (#1–120)</strong>, <strong>P2 Alta (#121–320)</strong>, <strong>P3 Média (#321–472, fechando os 57% crônicos do CMAP)</strong> e <strong>P4 Emergencial Residual (#473–828)</strong>.
+      </div>
+
+      <h3 class="sub-title">2.1 Distribuição Consolidada por Unidade da Federação (9 UFs da OCP Federal)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estado (UF)</th>
+              <th class="num">Mun. OCP</th>
+              <th class="num">P1+P2</th>
+              <th class="num">Benef. Pico</th>
+              <th class="num">Alvo Ativo*</th>
+              <th class="num">Cisternas 16kL</th>
+              <th class="num">PAD / Poços</th>
+              <th class="num">OCP 2026 Est.**</th>
+              <th class="num">CAPEX Total</th>
+              <th class="num">Econ. Líq./Ano</th>
+              <th class="num">Econ. 10a (Base)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>BA</strong> — Bahia</td><td class="num">146</td><td class="num">68</td><td class="num">955.186</td><td class="num">413.919</td><td class="num">62.036</td><td class="num">233 / 310</td><td class="num">R$ 177,5 mi</td><td class="num">R$ 563,8 mi</td><td class="num">R$ 105,5 mi</td><td class="num good">+R$ 385,5 mi</td></tr>
+<tr><td><strong>CE</strong> — Ceará</td><td class="num">137</td><td class="num">60</td><td class="num">947.145</td><td class="num">406.539</td><td class="num">57.738</td><td class="num">229 / 308</td><td class="num">R$ 176,0 mi</td><td class="num">R$ 519,5 mi</td><td class="num">R$ 102,6 mi</td><td class="num good">+R$ 403,9 mi</td></tr>
+<tr><td><strong>PE</strong> — Pernambuco</td><td class="num">114</td><td class="num">45</td><td class="num">643.341</td><td class="num">276.225</td><td class="num">42.550</td><td class="num">131 / 208</td><td class="num">R$ 119,6 mi</td><td class="num">R$ 377,7 mi</td><td class="num">R$ 69,1 mi</td><td class="num good">+R$ 244,6 mi</td></tr>
+<tr><td><strong>PB</strong> — Paraíba</td><td class="num">166</td><td class="num">68</td><td class="num">443.801</td><td class="num">189.928</td><td class="num">27.826</td><td class="num">111 / 160</td><td class="num">R$ 82,5 mi</td><td class="num">R$ 257,4 mi</td><td class="num">R$ 46,9 mi</td><td class="num good">+R$ 164,5 mi</td></tr>
+<tr><td><strong>PI</strong> — Piauí</td><td class="num">72</td><td class="num">40</td><td class="num">286.841</td><td class="num">125.443</td><td class="num">18.459</td><td class="num">85 / 99</td><td class="num">R$ 53,3 mi</td><td class="num">R$ 172,1 mi</td><td class="num">R$ 32,3 mi</td><td class="num good">+R$ 118,8 mi</td></tr>
+<tr><td><strong>RN</strong> — Rio Grande do Norte</td><td class="num">127</td><td class="num">27</td><td class="num">260.761</td><td class="num">105.160</td><td class="num">14.681</td><td class="num">36 / 77</td><td class="num">R$ 48,6 mi</td><td class="num">R$ 128,8 mi</td><td class="num">R$ 23,3 mi</td><td class="num good">+R$ 80,7 mi</td></tr>
+<tr><td><strong>AL</strong> — Alagoas</td><td class="num">37</td><td class="num">5</td><td class="num">120.764</td><td class="num">48.913</td><td class="num">7.040</td><td class="num">13 / 38</td><td class="num">R$ 22,5 mi</td><td class="num">R$ 60,8 mi</td><td class="num">R$ 10,9 mi</td><td class="num good">+R$ 37,7 mi</td></tr>
+<tr><td><strong>MG</strong> — Minas Gerais</td><td class="num">19</td><td class="num">2</td><td class="num">36.251</td><td class="num">14.237</td><td class="num">1.907</td><td class="num">3 / 10</td><td class="num">R$ 6,8 mi</td><td class="num">R$ 16,6 mi</td><td class="num">R$ 3,0 mi</td><td class="num good">+R$ 10,3 mi</td></tr>
+<tr><td><strong>SE</strong> — Sergipe</td><td class="num">10</td><td class="num">5</td><td class="num">34.657</td><td class="num">14.766</td><td class="num">2.290</td><td class="num">9 / 8</td><td class="num">R$ 6,4 mi</td><td class="num">R$ 20,1 mi</td><td class="num">R$ 3,7 mi</td><td class="num good">+R$ 12,9 mi</td></tr>
+
+            <tr class="total-row">
+              <td><strong>TOTAL (9 UFs OCP FEDERAL)</strong></td>
+              <td class="num"><strong>828</strong></td>
+              <td class="num"><strong>320</strong></td>
+              <td class="num"><strong>3.728.747</strong></td>
+              <td class="num"><strong>1.595.130</strong></td>
+              <td class="num"><strong>234.527</strong></td>
+              <td class="num"><strong>850 / 1.218</strong></td>
+              <td class="num"><strong>R$ 693,2 mi</strong></td>
+              <td class="num"><strong>R$ 2.116,7 mi</strong></td>
+              <td class="num"><strong>R$ 397,3 mi</strong></td>
+              <td class="num good"><strong>+R$ 1.458,8 mi</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.76rem;color:var(--muted)">*Público ativo contínuo calibrado ao balanço oficial do MIDR (~1,5 milhão de pessoas/mês em 2023–2025) para evitar superdimensionamento de obras pelo pico de 2016. **Rateio proporcional auditável (85% núcleo crônico P1–P3 / 15% sazonal P4) somando exatamente o Empenhado SIOP 2026* (R$ 693,16 mi).</p>
+
+      <h3 class="sub-title">2.2 Top 25 Municípios Prioritários para Início Imediato (Onda 1 — P1 Crítica)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Rank</th>
+              <th>Município (UF)</th>
+              <th class="num">Índice</th>
+              <th>OM Exército</th>
+              <th class="num">Benef. Pico</th>
+              <th class="num">SISAGUA</th>
+              <th class="num">Cisternas</th>
+              <th class="num">PAD / Poços</th>
+              <th class="num">OCP 2026 Est.</th>
+              <th class="num">CAPEX</th>
+              <th class="num">Payback</th>
+              <th class="num">Econ. 10a</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num"><strong>#1</strong></td><td><strong>Caetanos</strong> (BA)</td><td class="num">88,81</td><td>19º BC</td><td class="num">18.590</td><td class="num"><span class="tag-sim">SIM (18)</span></td><td class="num">1.196</td><td class="num">6 / 7</td><td class="num">R$ 3,4 mi</td><td class="num">R$ 11,5 mi</td><td class="num">5,05a</td><td class="num good">+R$ 8,9 mi</td></tr>
+<tr><td class="num"><strong>#2</strong></td><td><strong>Campo Alegre de Lourdes</strong> (BA)</td><td class="num">88,01</td><td>72º B I MTZ</td><td class="num">21.243</td><td class="num"><span class="tag-sim">SIM (62)</span></td><td class="num">1.366</td><td class="num">7 / 8</td><td class="num">R$ 3,9 mi</td><td class="num">R$ 13,1 mi</td><td class="num">5,07a</td><td class="num good">+R$ 10,2 mi</td></tr>
+<tr><td class="num"><strong>#3</strong></td><td><strong>Aracatu</strong> (BA)</td><td class="num">87,59</td><td>19º BC</td><td class="num">14.210</td><td class="num"><span class="tag-sim">SIM (11)</span></td><td class="num">914</td><td class="num">5 / 5</td><td class="num">R$ 2,6 mi</td><td class="num">R$ 8,8 mi</td><td class="num">5,08a</td><td class="num good">+R$ 6,8 mi</td></tr>
+<tr><td class="num"><strong>#4</strong></td><td><strong>Quixeramobim</strong> (CE)</td><td class="num">87,21</td><td>23º B C</td><td class="num">41.233</td><td class="num"><span class="tag-sim">SIM (3)</span></td><td class="num">2.651</td><td class="num">12 / 17</td><td class="num">R$ 7,6 mi</td><td class="num">R$ 24,8 mi</td><td class="num">4,92a</td><td class="num good">+R$ 20,6 mi</td></tr>
+<tr><td class="num"><strong>#5</strong></td><td><strong>Buritirama</strong> (BA)</td><td class="num">87,19</td><td>4º BE Cnst</td><td class="num">17.558</td><td class="num"><span class="tag-sim">SIM (2)</span></td><td class="num">1.129</td><td class="num">6 / 6</td><td class="num">R$ 3,3 mi</td><td class="num">R$ 10,8 mi</td><td class="num">5,03a</td><td class="num good">+R$ 8,5 mi</td></tr>
+<tr><td class="num"><strong>#6</strong></td><td><strong>Potiretama</strong> (CE)</td><td class="num">84,77</td><td>23º B C</td><td class="num">8.585</td><td class="num"><span class="tag-sim">SIM (3)</span></td><td class="num">552</td><td class="num">3 / 3</td><td class="num">R$ 1,6 mi</td><td class="num">R$ 5,2 mi</td><td class="num">4,95a</td><td class="num good">+R$ 4,2 mi</td></tr>
+<tr><td class="num"><strong>#7</strong></td><td><strong>Itatira</strong> (CE)</td><td class="num">83,83</td><td>PQ R MNT/10ª RM</td><td class="num">19.596</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">1.260</td><td class="num">6 / 8</td><td class="num">R$ 3,6 mi</td><td class="num">R$ 11,8 mi</td><td class="num">4,95a</td><td class="num good">+R$ 9,7 mi</td></tr>
+<tr><td class="num"><strong>#8</strong></td><td><strong>Assunção</strong> (PB)</td><td class="num">83,28</td><td>16º RC MEC</td><td class="num">4.782</td><td class="num"><span class="tag-sim">SIM (1)</span></td><td class="num">308</td><td class="num">2 / 2</td><td class="num">R$ 0,9 mi</td><td class="num">R$ 3,1 mi</td><td class="num">5,39a</td><td class="num good">+R$ 2,1 mi</td></tr>
+<tr><td class="num"><strong>#9</strong></td><td><strong>Madalena</strong> (CE)</td><td class="num">82,74</td><td>PQ R MNT/10ª RM</td><td class="num">12.935</td><td class="num"><span class="tag-sim">SIM (2)</span></td><td class="num">832</td><td class="num">4 / 5</td><td class="num">R$ 2,4 mi</td><td class="num">R$ 7,8 mi</td><td class="num">4,92a</td><td class="num good">+R$ 6,5 mi</td></tr>
+<tr><td class="num"><strong>#10</strong></td><td><strong>Tremedal</strong> (BA)</td><td class="num">81,5</td><td>19º BC</td><td class="num">13.988</td><td class="num"><span class="tag-sim">SIM (18)</span></td><td class="num">900</td><td class="num">5 / 5</td><td class="num">R$ 2,6 mi</td><td class="num">R$ 8,7 mi</td><td class="num">5,11a</td><td class="num good">+R$ 6,6 mi</td></tr>
+<tr><td class="num"><strong>#11</strong></td><td><strong>Pedra Lavrada</strong> (PB)</td><td class="num">81,3</td><td>4º BPE</td><td class="num">6.124</td><td class="num"><span class="tag-sim">SIM (38)</span></td><td class="num">394</td><td class="num">2 / 3</td><td class="num">R$ 1,1 mi</td><td class="num">R$ 3,9 mi</td><td class="num">5,28a</td><td class="num good">+R$ 2,7 mi</td></tr>
+<tr><td class="num"><strong>#12</strong></td><td><strong>Monte Santo</strong> (BA)</td><td class="num">80,95</td><td>28º B C</td><td class="num">40.345</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">2.594</td><td class="num">12 / 16</td><td class="num">R$ 7,5 mi</td><td class="num">R$ 24,7 mi</td><td class="num">5,02a</td><td class="num good">+R$ 19,6 mi</td></tr>
+<tr><td class="num"><strong>#13</strong></td><td><strong>Manoel Vitorino</strong> (BA)</td><td class="num">80,34</td><td>19º BC</td><td class="num">11.407</td><td class="num"><span class="tag-sim">SIM (1)</span></td><td class="num">734</td><td class="num">4 / 4</td><td class="num">R$ 2,1 mi</td><td class="num">R$ 7,0 mi</td><td class="num">5,08a</td><td class="num good">+R$ 5,4 mi</td></tr>
+<tr><td class="num"><strong>#14</strong></td><td><strong>Pio IX</strong> (PI)</td><td class="num">79,85</td><td>25º B C</td><td class="num">19.432</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">1.250</td><td class="num">6 / 8</td><td class="num">R$ 3,6 mi</td><td class="num">R$ 12,0 mi</td><td class="num">5,06a</td><td class="num good">+R$ 9,3 mi</td></tr>
+<tr><td class="num"><strong>#15</strong></td><td><strong>Mombaça</strong> (CE)</td><td class="num">79,77</td><td>23º B C</td><td class="num">25.498</td><td class="num"><span class="tag-sim">SIM (15)</span></td><td class="num">1.640</td><td class="num">8 / 10</td><td class="num">R$ 4,7 mi</td><td class="num">R$ 15,4 mi</td><td class="num">4,94a</td><td class="num good">+R$ 12,6 mi</td></tr>
+<tr><td class="num"><strong>#16</strong></td><td><strong>Santa Filomena</strong> (PE)</td><td class="num">79,5</td><td>72º B I MTZ</td><td class="num">12.505</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">804</td><td class="num">4 / 5</td><td class="num">R$ 2,3 mi</td><td class="num">R$ 7,7 mi</td><td class="num">5,08a</td><td class="num good">+R$ 6,0 mi</td></tr>
+<tr><td class="num"><strong>#17</strong></td><td><strong>Jaguaretama</strong> (CE)</td><td class="num">79,08</td><td>23º B C</td><td class="num">12.368</td><td class="num"><span class="tag-sim">SIM (13)</span></td><td class="num">796</td><td class="num">4 / 5</td><td class="num">R$ 2,3 mi</td><td class="num">R$ 7,5 mi</td><td class="num">5a</td><td class="num good">+R$ 6,0 mi</td></tr>
+<tr><td class="num"><strong>#18</strong></td><td><strong>São João do Rio do Peixe</strong> (PB)</td><td class="num">79,07</td><td>16º RC MEC</td><td class="num">11.848</td><td class="num"><span class="tag-sim">SIM (9)</span></td><td class="num">762</td><td class="num">4 / 5</td><td class="num">R$ 2,2 mi</td><td class="num">R$ 7,4 mi</td><td class="num">5,16a</td><td class="num good">+R$ 5,5 mi</td></tr>
+<tr><td class="num"><strong>#19</strong></td><td><strong>Araripina</strong> (PE)</td><td class="num">79,03</td><td>72º B I MTZ</td><td class="num">36.156</td><td class="num"><span class="tag-sim">SIM (19)</span></td><td class="num">2.324</td><td class="num">11 / 14</td><td class="num">R$ 6,7 mi</td><td class="num">R$ 22,1 mi</td><td class="num">5,01a</td><td class="num good">+R$ 17,6 mi</td></tr>
+<tr><td class="num"><strong>#20</strong></td><td><strong>Serrita</strong> (PE)</td><td class="num">78,95</td><td>72º B I MTZ</td><td class="num">13.108</td><td class="num"><span class="tag-sim">SIM (25)</span></td><td class="num">843</td><td class="num">4 / 5</td><td class="num">R$ 2,4 mi</td><td class="num">R$ 8,0 mi</td><td class="num">5a</td><td class="num good">+R$ 6,4 mi</td></tr>
+<tr><td class="num"><strong>#21</strong></td><td><strong>Alcantil</strong> (PB)</td><td class="num">78,9</td><td>31º BIMtz</td><td class="num">5.002</td><td class="num"><span class="tag-sim">SIM (7)</span></td><td class="num">322</td><td class="num">2 / 2</td><td class="num">R$ 0,9 mi</td><td class="num">R$ 3,2 mi</td><td class="num">5,3a</td><td class="num good">+R$ 2,2 mi</td></tr>
+<tr><td class="num"><strong>#22</strong></td><td><strong>Uauá</strong> (BA)</td><td class="num">78,84</td><td>28º B C</td><td class="num">21.196</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">1.363</td><td class="num">7 / 8</td><td class="num">R$ 3,9 mi</td><td class="num">R$ 13,1 mi</td><td class="num">5,07a</td><td class="num good">+R$ 10,1 mi</td></tr>
+<tr><td class="num"><strong>#23</strong></td><td><strong>Dom Inocêncio</strong> (PI)</td><td class="num">78,02</td><td>25º B C</td><td class="num">10.607</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">682</td><td class="num">4 / 4</td><td class="num">R$ 2,0 mi</td><td class="num">R$ 6,6 mi</td><td class="num">5,18a</td><td class="num good">+R$ 4,9 mi</td></tr>
+<tr><td class="num"><strong>#24</strong></td><td><strong>São João do Tigre</strong> (PB)</td><td class="num">77,85</td><td>4º B COM</td><td class="num">4.087</td><td class="num"><span class="tag-sim">SIM (1)</span></td><td class="num">263</td><td class="num">2 / 1</td><td class="num">R$ 0,8 mi</td><td class="num">R$ 2,6 mi</td><td class="num">5,21a</td><td class="num good">+R$ 1,9 mi</td></tr>
+<tr><td class="num"><strong>#25</strong></td><td><strong>Cubati</strong> (PB)</td><td class="num">77,57</td><td>4º BPE</td><td class="num">7.456</td><td class="num"><span class="tag-nao">NÃO</span></td><td class="num">480</td><td class="num">3 / 2</td><td class="num">R$ 1,4 mi</td><td class="num">R$ 4,6 mi</td><td class="num">5,02a</td><td class="num good">+R$ 3,6 mi</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted)">A listagem georreferenciada integral dos <strong>828 municípios</strong> encontra-se disponível em <code>dados/05_plano_intervencao_priorizacao_municipios.csv</code> e no <a href="programa.html" style="color:var(--teal);font-weight:700">Programa Interativo HTML</a>.</p>
+    </section>
+
+    <!-- SEÇÃO 3: PLANO 5W2H COMPLETO -->
+    <section class="sec" id="sec-5w2h">
+      <h2 class="sec-title"><span class="sec-num">3</span> Plano de Ações Plurianual — Matriz 5W2H (Quem, O Quê, Quanto, Quando, Onde e Por Quê)</h2>
+      <p>As intervenções foram desenhadas com <strong>custos unitários oficiais vigentes</strong>: <strong>Cisterna de Placas de 16 mil L</strong> pela <em>IN SESAN/MDS nº 51/2024</em> (CE R$ 6.922,14; PE R$ 7.114,31; BA R$ 7.134,28; MG R$ 7.246,79; demais NE R$ 7.080,00; 3,5 pessoas/família); <strong>Sistema Dessalinizador do Programa Água Doce / MIDR</strong> (R$ 253.000/sistema para ~100 famílias, OPEX R$ 18 mil/ano); e <strong>Poço Tubular com Bombeamento Solar / Sistema Simplificado</strong> (R$ 200.000/sistema para ~90 famílias, OPEX R$ 12 mil/ano). Combinar sistemas coletivos em núcleos rurais (~R$ 2,2 mil–2,5 mil/família) com cisternas individuais em residências dispersas (~R$ 7,1 mil/família) otimiza o CAPEX e antecipa o retorno fiscal.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Onda / Eixo</th>
+              <th>QUEM (Órgãos Responsáveis)</th>
+              <th>O QUÊ (Ação Específica e Meta Física)</th>
+              <th>QUANTO CUSTA (CAPEX + OPEX)</th>
+              <th>QUANDO</th>
+              <th>ONDE (Território)</th>
+              <th>POR QUÊ (Justificativa &amp; Retorno)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Onda 0</strong><br>Governança &amp; Telemetria (P4)</td>
+              <td><strong>MIDR (SEDEC)</strong> + <strong>MD / Exército (COTER / RMs)</strong> + <strong>MPO</strong></td>
+              <td>Pacto Interministerial; integração cadastral S2iD + GCDA + CadÚnico + SISAGUA; implantação de <strong>rastreamento satelital/digital (G-Pipa)</strong> na frota P4.</td>
+              <td><strong>CAPEX:</strong> R$ 1,6 mi<br><strong>OPEX:</strong> R$ 0,5 mi/ano</td>
+              <td><strong>2027</strong><br>(1º Sem.)</td>
+              <td><strong>356 municípios P4</strong> (9 UFs · 165,6 mil sazonais)</td>
+              <td>Diretriz CMAP: evita obras caras em demanda esporádica; reduz 15% do frete (<strong>R$ 15,1 mi/ano</strong>); <strong>Payback 0,10 ano (&lt;2 meses)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Onda 1</strong><br>Choque Estruturante (P1 Crítica)</td>
+              <td><strong>MDS (SESAN)</strong> (cisternas) + <strong>MIDR (SNSH)</strong> (PAD) + <strong>CODEVASF / DNOCS / Estados</strong> (poços)</td>
+              <td>Implantar <strong>87.437 cisternas 16 mil L</strong> (50% difuso) + <strong>454 dessalinizadores PAD</strong> + <strong>531 poços solares</strong> (50% coletivo) com capacitação comunitária.</td>
+              <td><strong>CAPEX:</strong> R$ 836,8 mi (R$ 418,4 mi/ano)<br><strong>OPEX:</strong> R$ 23,8 mi/ano</td>
+              <td><strong>2027–2028</strong><br>(24 meses)</td>
+              <td><strong>120 municípios P1</strong> (BA 25, CE 29, PB 30, PI 21, PE 11, RN 4 · 611,8 mil ativos)</td>
+              <td>14,5% das cidades concentram 36,5% da demanda; corta 75% da OCP local (<strong>R$ 165,3 mi/ano líq.</strong>); <strong>Payback 5,06 anos</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Onda 2</strong><br>Expansão Rural (P2 Alta)</td>
+              <td><strong>MDS (SESAN)</strong> + <strong>MIDR (SNSH)</strong> + <strong>CODEVASF / DNOCS / Consórcios Estaduais</strong></td>
+              <td>Implantar <strong>99.330 cisternas 16 mil L</strong> (60% difuso) + <strong>396 dessalinizadores PAD</strong> + <strong>388 poços solares</strong> (40% coletivo).</td>
+              <td><strong>CAPEX:</strong> R$ 880,3 mi (R$ 440,2 mi/ano)<br><strong>OPEX:</strong> R$ 22,3 mi/ano</td>
+              <td><strong>2028–2029</strong><br>(24 meses)</td>
+              <td><strong>200 municípios P2</strong> (todas as 9 UFs · 579,1 mil ativos)</td>
+              <td>Elimina o segundo maior foco de dependência crônica rural; corta 75% da OCP local (<strong>R$ 156,7 mi/ano líq.</strong>); <strong>Payback 5,62 anos</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Onda 3</strong><br>Consolidação (P3 Média)</td>
+              <td><strong>MDS (SESAN)</strong> + <strong>CODEVASF / DNOCS / Prefeituras</strong></td>
+              <td>Implantar <strong>47.760 cisternas 16 mil L</strong> (70% difuso) + <strong>299 poços solares comunitários</strong> (30% coletivo).</td>
+              <td><strong>CAPEX:</strong> R$ 398,0 mi (R$ 199,0 mi/ano)<br><strong>OPEX:</strong> R$ 8,7 mi/ano</td>
+              <td><strong>2029–2030</strong><br>(24 meses)</td>
+              <td><strong>152 municípios P3</strong> (9 UFs · 238,6 mil ativos)</td>
+              <td>Completa 100% dos 472 municípios crônicos (57% CMAP); corta 70% da OCP local (<strong>R$ 60,2 mi/ano líq.</strong>); <strong>Payback 6,61 anos</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Contínuo</strong><br>Sustentabilidade &amp; Reserva</td>
+              <td><strong>Municípios / Estados</strong> (gestão local) + <strong>MIDR/SEDEC &amp; Exército</strong> (reserva) + <strong>CMAP / CGU</strong></td>
+              <td>Fundo/apoio técnico à manutenção comunitária (OPEX); manutenção de <strong>25%–30% de reserva OCP</strong> para secas extremas; auditoria anual de saída gradual da OCP.</td>
+              <td><strong>OPEX Pleno:</strong> R$ 55,3 mi/ano<br><strong>OCP Residual:</strong> R$ 240,6 mi/ano</td>
+              <td><strong>2028–2036+</strong><br>(Permanente)</td>
+              <td>Todos os <strong>828 municípios</strong> (gestão descentralizada)</td>
+              <td>Garante vida útil de 15–20 anos das obras, impede retorno à dependência e assegura proteção humanitária em estiagens plurianuais severas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: COMPARATIVO FINANCEIRO ANUAL (2027-2036) -->
+    <section class="sec" id="sec-comparativo">
+      <h2 class="sec-title"><span class="sec-num">4</span> Comparativo Financeiro Anual (2027–2036): Status Quo OCP vs. Plano Escalonado</h2>
+      <p>Para refletir a realidade orçamentária da União — em que não é viável executar R$ 2,12 bilhões em um único exercício —, a tabela abaixo modela o <strong>desembolso escalonado em 4 anos (2027–2030)</strong>, com defasagem conservadora de 1 ano para entrada em operação dos benefícios de cada parcela. A partir de <strong>2031</strong>, o gasto anual cai de <strong>R$ 693,2 milhões</strong> (Status Quo) para <strong>R$ 295,9 milhões</strong> (R$ 240,6 mi de OCP residual + R$ 55,3 mi de OPEX), liberando <strong>R$ 397,3 milhões líquidos todos os anos</strong> para o Tesouro Nacional.</p>
+
+      <div class="chart-card">
+        <h3 class="sub-title" style="margin-top:0">Curva de Gasto Acumulado (2027–2036): Sem Intervenção vs. Com Transição Hídrica Escalonada</h3>
+        <svg viewBox="0 0 860 260" style="width:100%;height:auto"><line x1="72" y1="220" x2="836" y2="220" stroke="#e2ece9"/><text x="64" y="224" text-anchor="end" font-size="11" fill="#50646e">R$ 0,0 bi</text><line x1="72" y1="170.5" x2="836" y2="170.5" stroke="#e2ece9"/><text x="64" y="174.5" text-anchor="end" font-size="11" fill="#50646e">R$ 1,9 bi</text><line x1="72" y1="121" x2="836" y2="121" stroke="#e2ece9"/><text x="64" y="125" text-anchor="end" font-size="11" fill="#50646e">R$ 3,7 bi</text><line x1="72" y1="71.5" x2="836" y2="71.5" stroke="#e2ece9"/><text x="64" y="75.5" text-anchor="end" font-size="11" fill="#50646e">R$ 5,6 bi</text><line x1="72" y1="22" x2="836" y2="22" stroke="#e2ece9"/><text x="64" y="26" text-anchor="end" font-size="11" fill="#50646e">R$ 7,5 bi</text><path d="M72,201.7 L156.9,183.3 L241.8,165 L326.7,146.7 L411.6,128.3 L496.4,110 L581.3,91.7 L666.2,73.3 L751.1,55 L836,36.7" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7,4"/><path d="M72,190.8 L156.9,152.3 L241.8,123.9 L326.7,110 L411.6,102.2 L496.4,94.4 L581.3,86.5 L666.2,78.7 L751.1,70.9 L836,63.1" fill="none" stroke="#15803d" stroke-width="3.2"/><circle cx="72" cy="201.7" r="3.8" fill="#b91c1c"/><circle cx="72" cy="190.8" r="4.0" fill="#15803d"/><text x="72" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2027</text><circle cx="156.9" cy="183.3" r="3.8" fill="#b91c1c"/><circle cx="156.9" cy="152.3" r="4.0" fill="#15803d"/><text x="156.9" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2028</text><circle cx="241.8" cy="165" r="3.8" fill="#b91c1c"/><circle cx="241.8" cy="123.9" r="4.0" fill="#15803d"/><text x="241.8" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2029</text><circle cx="326.7" cy="146.7" r="3.8" fill="#b91c1c"/><circle cx="326.7" cy="110" r="4.0" fill="#15803d"/><text x="326.7" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2030</text><circle cx="411.6" cy="128.3" r="3.8" fill="#b91c1c"/><circle cx="411.6" cy="102.2" r="4.0" fill="#15803d"/><text x="411.6" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2031</text><circle cx="496.4" cy="110" r="3.8" fill="#b91c1c"/><circle cx="496.4" cy="94.4" r="4.0" fill="#15803d"/><text x="496.4" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2032</text><circle cx="581.3" cy="91.7" r="3.8" fill="#b91c1c"/><circle cx="581.3" cy="86.5" r="4.0" fill="#15803d"/><text x="581.3" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2033</text><circle cx="666.2" cy="73.3" r="3.8" fill="#b91c1c"/><circle cx="666.2" cy="78.7" r="4.0" fill="#15803d"/><text x="666.2" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2034</text><circle cx="751.1" cy="55" r="3.8" fill="#b91c1c"/><circle cx="751.1" cy="70.9" r="4.0" fill="#15803d"/><text x="751.1" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2035</text><circle cx="836" cy="36.7" r="3.8" fill="#b91c1c"/><circle cx="836" cy="63.1" r="4.0" fill="#15803d"/><text x="836" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#15242c">2036</text><text x="830" y="28.7" text-anchor="end" font-size="10.5" font-weight="800" fill="#b91c1c">Status Quo: R$ 6,93 bi</text><text x="830" y="79.1" text-anchor="end" font-size="10.5" font-weight="800" fill="#15803d">Com Plano: R$ 5,93 bi</text><line x1="72" y1="254" x2="94" y2="254" stroke="#b91c1c" stroke-width="3" stroke-dasharray="5,3"/><text x="100" y="258" font-size="10.5" fill="#50646e">Gasto Acumulado sem Intervenção (Status Quo OCP)</text><line x1="412" y1="254" x2="434" y2="254" stroke="#15803d" stroke-width="3.2"/><text x="440" y="258" font-size="10.5" fill="#50646e">Gasto Acumulado com Transição Hídrica Escalonada (CAPEX + OPEX + OCP Residual)</text></svg>
+        <div class="cap">Base constante em reais de 2026 (R$ 693,16 mi/ano = Empenhado SIOP PO 0001 até nov/2026). Em 2033 o saldo acumulado já supera o ponto de equilíbrio; até 2036 gera economia líquida acumulada de +R$ 998,2 mi, alcançando +R$ 2,98 bi em 15 anos (2041).</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Etapa de Execução</th>
+              <th class="num">Status Quo OCP</th>
+              <th class="num">CAPEX Obras</th>
+              <th class="num">OCP Residual</th>
+              <th class="num">OPEX Manut.</th>
+              <th class="num">Total c/ Plano</th>
+              <th class="num">Saldo Anual</th>
+              <th class="num">Saldo Acumulado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2027</strong></td><td>Onda 0 (100% P4) + Onda 1 (50% P1)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 420,0 mi</td><td class="num">R$ 685,4 mi</td><td class="num">R$ 0,3 mi</td><td class="num"><strong>R$ 1.105,6 mi</strong></td><td class="num red">R$ -412,5 mi</td><td class="num red"><strong>-R$ 412,5 mi</strong></td></tr>
+<tr><td><strong>2028</strong></td><td>Onda 1 (conclusão P1) + Onda 2 (50% P2)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 858,6 mi</td><td class="num">R$ 583,0 mi</td><td class="num">R$ 12,4 mi</td><td class="num"><strong>R$ 1.454,0 mi</strong></td><td class="num red">R$ -760,8 mi</td><td class="num red"><strong>-R$ 1,17 bi</strong></td></tr>
+<tr><td><strong>2029</strong></td><td>Onda 2 (conclusão P2) + Onda 3 (50% P3)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 639,1 mi</td><td class="num">R$ 398,9 mi</td><td class="num">R$ 35,5 mi</td><td class="num"><strong>R$ 1.073,5 mi</strong></td><td class="num red">R$ -380,4 mi</td><td class="num red"><strong>-R$ 1,55 bi</strong></td></tr>
+<tr><td><strong>2030</strong></td><td>Onda 3 (conclusão 100% P3 — 472 mun.)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 199,0 mi</td><td class="num">R$ 275,0 mi</td><td class="num">R$ 51,0 mi</td><td class="num"><strong>R$ 524,9 mi</strong></td><td class="num good">+R$ 168,2 mi</td><td class="num red"><strong>-R$ 1,39 bi</strong></td></tr>
+<tr><td><strong>2031</strong></td><td>Regime Pleno (100% obras operando)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num red"><strong>-R$ 988,2 mi</strong></td></tr>
+<tr><td><strong>2032</strong></td><td>Regime Pleno</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num red"><strong>-R$ 590,9 mi</strong></td></tr>
+<tr><td><strong>2033</strong></td><td>Regime Pleno (Payback superado)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num red"><strong>-R$ 193,6 mi</strong></td></tr>
+<tr><td><strong>2034</strong></td><td>Regime Pleno (Economia líquida crescente)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num good"><strong>+R$ 203,7 mi</strong></td></tr>
+<tr><td><strong>2035</strong></td><td>Regime Pleno</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num good"><strong>+R$ 600,9 mi</strong></td></tr>
+<tr><td><strong>2036</strong></td><td>Regime Pleno (Fechamento 10 anos)</td><td class="num">R$ 693,2 mi</td><td class="num">R$ 0,0 mi</td><td class="num">R$ 240,6 mi</td><td class="num">R$ 55,3 mi</td><td class="num"><strong>R$ 295,9 mi</strong></td><td class="num good">+R$ 397,3 mi</td><td class="num good"><strong>+R$ 998,2 mi</strong></td></tr>
+<tr class="total-row"><td colspan="2"><strong>TOTAL 10 ANOS (2027–2036)</strong></td><td class="num"><strong>R$ 6,93 bi</strong></td><td class="num"><strong>R$ 2,12 bi</strong></td><td class="num"><strong>R$ 3,39 bi</strong></td><td class="num"><strong>R$ 430,8 mi</strong></td><td class="num"><strong>R$ 5,93 bi</strong></td><td class="num good"><strong>+R$ 998,2 mi</strong></td><td class="num good"><strong>+R$ 998,2 mi</strong></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout good">
+        <strong>Leitura Fiscal para o MPO / SOF / Casa Civil:</strong> O esforço adicional líquido de caixa concentra-se exclusivamente nos <strong>3 primeiros anos (2027–2029)</strong> — pico adicional médio de ~R$ 300–520 mi/ano, facilmente enquadrável via remanejamento e priorização do <strong>Novo PAC</strong> (eixos Água para Todos / Programa Cisternas / Programa Água Doce). A partir de <strong>2030</strong> o fluxo anual já passa a ser superavitário; em <strong>2033</strong> todo o CAPEX está integralmente recuperado; e ao final de 10 anos (2036) o Tesouro economiza <strong>+R$ 998,2 mi líquidos</strong> (e <strong>+R$ 2,98 bi</strong> em 15 anos, dentro da vida útil regular das cisternas e sistemas).
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: ENCAMINHAMENTOS INSTITUCIONAIS -->
+    <section class="sec" id="sec-encaminhamentos">
+      <h2 class="sec-title"><span class="sec-num">5</span> Proposta de Encaminhamentos Futuros (Agenda de 90 Dias)</h2>
+      <p>Para viabilizar a decisão governamental conjunta e a transição ordenada sem risco de desabastecimento populacional, sugerem-se <strong>cinco encaminhamentos imediatos</strong> sob coordenação da Secretaria-Executiva do MIDR:</p>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <h4>1 · Instituir GTI Interministerial (Prazo: 30 dias)</h4>
+          <p><strong>Ação:</strong> Editar Portaria Conjunta <strong>MIDR + MDS + Ministério da Defesa + MPO + Casa Civil</strong> criando o Grupo de Trabalho de Transição Hídrica da OCP.<br><strong>Produto:</strong> Pactuação de metas físicas anuais (2027–2030) e protocolo de desligamento gradual por comunidade atendida.</p>
+        </div>
+        <div class="action-card">
+          <h4>2 · Priorizar P1–P3 no Novo PAC e PLOA 2027 (Prazo: 45 dias)</h4>
+          <p><strong>Ação:</strong> Oficiar <strong>MDS/SESAN</strong> (Programa Cisternas), <strong>MIDR/SNSH</strong> (Programa Água Doce), <strong>CODEVASF</strong> e <strong>DNOCS</strong> com a lista georreferenciada dos <strong>120 municípios P1</strong> e <strong>200 P2</strong>.<br><strong>Produto:</strong> Reserva orçamentária casada no PLOA 2027 e editais de chamada pública direcionados.</p>
+        </div>
+        <div class="action-card">
+          <h4>3 · Unificar Cadastros por Código IBGE (Prazo: 60 dias)</h4>
+          <p><strong>Ação:</strong> Integrar <strong>S2iD (MIDR)</strong>, <strong>GCDA (Exército)</strong>, <strong>CadÚnico (MDS)</strong> e <strong>SISAGUA (MS)</strong> com regras automáticas de bloqueio de outliers.<br><strong>Produto:</strong> Painel único federal de monitoramento por comunidade/cisterna (evitando duplicidade entre obra e carro-pipa).</p>
+        </div>
+        <div class="action-card">
+          <h4>4 · Executar Onda 0 + Piloto Top 25 P1 (Prazo: 90 dias)</h4>
+          <p><strong>Ação:</strong> Contratar telemetria satelital/digital (G-Pipa) para a frota P4 via <strong>SEDEC/Exército</strong> e lançar frente-piloto estruturante nos <strong>25 municípios mais críticos</strong> (BA, CE, PB, PE, PI).<br><strong>Produto:</strong> Economia imediata em 2027 e validação empírica de redução de rotas antes da escala plena.</p>
+        </div>
+      </div>
+      <div class="action-card" style="border-left-color:var(--good)">
+        <h4>5 · Monitoramento Independente e Governança Federativa (Contínuo)</h4>
+        <p><strong>Ação:</strong> Formalizar pacto de manutenção comunitária (OPEX) com Governos Estaduais e Consórcios Intermunicipais do Semiárido, submetendo relatório semestral de redução do PO <code>0001</code> ao <strong>CMAP/MPO</strong> e à <strong>CGU</strong>, garantindo transparência ativa e controle social.</p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: FONTES, AUDITORIA E GOVERNANÇA -->
+    <section class="sec" id="sec-fontes">
+      <h2 class="sec-title"><span class="sec-num">6</span> Fontes Oficiais, Auditoria de Dados e Governança de IA</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fonte Oficial</th><th>Escopo e Utilização no Relatório</th><th>Referência / Acesso</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SIOP / MPO</strong></td><td>Execução orçamentária oficial 2015–2026* (Ação 22BO, PO 0001)</td><td><code>https://www1.siop.planejamento.gov.br/sparql/</code></td></tr>
+            <tr><td><strong>ANA / SNIRH</strong></td><td>828 municípios OCP Federal, beneficiários, frota, OMs e polígonos WGS84</td><td><code>snirh.gov.br/arcgis/rest/services/SPR/BOLETIM_SECA/MapServer/35</code></td></tr>
+            <tr><td><strong>SISAGUA / MS</strong></td><td>1.612 cadastros "Operação carro-pipa" (2023–2026) · 31 outliers auditados</td><td><code>dadosabertos.saude.gov.br/dataset/sisagua-cadastro-carro-pipa-populacao</code></td></tr>
+            <tr><td><strong>IBGE (SIDRA)</strong></td><td>População oficial do Censo 2022 (Tabela 4714) e códigos territoriais 7 dígitos</td><td><code>apisidra.ibge.gov.br/values/t/4714/n6/all/v/93/p/2022</code></td></tr>
+            <tr><td><strong>CMAP / MPO</strong></td><td>Relatório de Avaliação da Operação Carro-Pipa (Ciclo 2023)</td><td><code>gov.br/planejamento/.../cmap/politicas/2023/.../operacao-carro-pipa</code></td></tr>
+            <tr><td><strong>MDS / MIDR / PAC</strong></td><td>Custos unitários: IN SESAN/MDS nº 51/2024 (Cisternas) e Programa Água Doce</td><td><code>mds.gov.br</code> · <code>gov.br/midr</code> · <code>pncp.gov.br</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="font-size:0.82rem">
+        <strong>Nota de Transparência, Segurança e Uso de IA:</strong> Este relatório e todos os arquivos do projeto foram produzidos com apoio de <strong>1 único agente de IA (Google Antigravity / modelo Gemini)</strong> operando em ambiente isolado (sandbox), sem envio de nenhum dado pessoal ou restrito (100% dados públicos abertos) e submetidos à auditoria automatizada de integridade (0 duplicados, 0 coordenadas nulas, fechamento exato SIOP 2026). Todos os artefatos auditáveis estão publicados abertamente:
+        <a href="apresentacao.html" style="color:var(--teal-d);font-weight:700">Apresentação (5 min)</a> ·
+        <a href="programa.html" style="color:var(--teal-d);font-weight:700">Programa Interativo</a> ·
+        <a href="infografico.html" style="color:var(--teal-d);font-weight:700">Infográfico do Processo</a> ·
+        <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados" target="_blank" style="color:var(--teal-d);font-weight:700">Bases CSV + XLSX</a> ·
+        <a href="tutoriais/central_videos_tutoriais_ocp.html" style="color:var(--teal-d);font-weight:700">Vídeos-Tutoriais</a>.
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Repositório Público: <a href="https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica" target="_blank">https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica</a></span>
+    <span>Relatório Executivo — Subsídio à Secretaria-Executiva do MIDR · 30/11/2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
