@@ -14,6 +14,7 @@ Diagnóstico georreferenciado de 10 anos e plano de intervenção estruturante p
 | **Programa Interativo** | [Abrir Programa Interativo](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/programa.html) | Mapa clicável (828 mun.), série SIOP (2015–2026), simulador de economia ao vivo e exportação CSV. |
 | **Base de Dados (CSVs)** | [Explorar Pasta de Dados](https://github.com/welles-abreu/operacao-carro-pipa-transicao-hidrica/tree/main/dados) | 6 arquivos CSV auditáveis (UTF-8) + planilha completa `.xlsx` (5 abas). |
 | **Vídeos-Tutoriais** | [Central de Preparação](https://welles-abreu.github.io/operacao-carro-pipa-transicao-hidrica/tutoriais/central_videos_tutoriais_ocp.html) | 3 vídeos-tutoriais narrados (pt-BR) explicando a apresentação, o programa e os dados. |
+| **Guia para Agentes** | [`agentes.md`](agentes.md) | Regras de governança, endpoints oficiais, metodologia e checklist de manutenção por agentes de IA. |
 
 ---
 
